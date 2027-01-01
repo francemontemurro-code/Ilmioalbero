@@ -22,7 +22,7 @@ header svg{display:block;width:100%;height:clamp(190px,30vw,330px);margin-top:4p
 .a{fill:light-dark(#f8ebc6,#54706f)}.b{fill:light-dark(#eed596,#3f5b5d)}.c{fill:light-dark(#dcbb73,#304b4f)}.w{fill:light-dark(#2a5561,#ffd98a)}.r{fill:light-dark(#c9341f,#a8493b)}.f{fill:light-dark(#cfe4dc,#1b4f5a)}
 </style>
 <div class="demo"><div class="in">I nomi con il bordo tratteggiato vengono da un albero condiviso e vanno ancora controllati sugli atti.</div></div>
-<header><div class="in"><h1>Albero dei Montemurro</h1><p>Dodici generazioni, da oggi fino al Seicento. Tocca un nome e l’albero si riapre da lì.</p></div>
+<header><div class="in"><h1>Albero dei Montemurro</h1><p>Dodici generazioni, da oggi fino al Seicento. Cerca un nome, sali ai genitori, scendi ai figli.</p></div>
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrazione delle case in pietra di Matera con il campanile">
 <defs>
 <g id="h"><path class="a" d="M0 0h70v90H0z"/><path class="c" d="M70 0l22 10v80H70z"/><path class="b" d="M-4-5h78v8H-4z"/><path class="w" d="M12 20h12v17H12zM44 20h12v17H44zM28 90V62a9 9 0 0 1 18 0v28z"/></g>
@@ -71,9 +71,19 @@ header svg{display:block;width:100%;height:clamp(190px,30vw,330px);margin-top:4p
 .lin li>button{width:100%;border:0;border-radius:6px;background:var(--k);padding:12px 16px;text-align:center;min-height:62px;line-height:1.25}.lin b{display:block;font-size:21px}.lin small,.lin span{display:block;font-size:14px}
 .lin p{text-align:center;margin:4px 0 0;font-size:15px;background:var(--stone);position:relative;z-index:1}.lin .lk{display:inline}
 #doc{background:light-dark(#fff,#0e2329)}#doc .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:20px}#doc article{background:var(--stone);border-radius:6px;padding:18px}#doc p{margin-top:8px}#doc small{display:block;font-size:15px;color:var(--soft)}
+#jump[hidden]{display:none}.pv{max-width:560px;margin:6px auto 0}.cerca{position:relative;margin-bottom:14px}.cerca input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);box-sizing:border-box}
+#ris{position:absolute;z-index:9;left:0;right:0;top:100%;background:var(--card);border-radius:0 0 6px 6px;max-height:290px;overflow:auto;box-shadow:0 8px 20px rgb(0 0 0/.25)}#ris button{display:block;width:100%;text-align:start;border:0;background:none;color:var(--ink);padding:11px 14px;min-height:46px;border-top:1px solid color-mix(in srgb,var(--line) 20%,transparent)}#ris small{color:var(--soft)}
+.via{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.via::-webkit-scrollbar{display:none}.via button{flex:none;border:0;border-radius:20px;padding:9px 14px;min-height:40px;background:var(--k);color:var(--ink);font-size:15px}.via button[aria-current]{background:var(--ink);color:var(--bg);font-weight:600}
+.lv{font-size:15px;color:var(--soft);text-align:center;margin:8px 0 6px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo.uno{grid-template-columns:min(100%,280px);justify-content:center}
+.pe{border:0;border-radius:8px;background:var(--k);color:var(--ink);padding:13px 10px;min-height:86px;font-size:19px;line-height:1.18;font-weight:600;text-align:center}.pe small{display:block;font-weight:400;font-size:15px;margin-top:5px}.pe.no{background:transparent;border:2px dashed var(--soft);color:var(--soft);font-weight:400}.pe.pb{outline:2px dashed var(--ink);outline-offset:-5px}
+.fil{width:0;height:20px;border-left:4px solid var(--red);margin:6px auto}.ora{background:var(--red);color:var(--bg);border-radius:10px;padding:18px 14px;text-align:center}.ora b{display:block;font-size:28px;line-height:1.1}.ora span{display:block;margin-top:6px;font-size:17px}
+.con{text-align:center;margin:10px 0 0}.con .lk{display:inline;min-height:44px;font-size:18px}
+#card{max-width:720px;margin-inline:auto;gap:16px;padding:22px}#card h3{font-size:28px;line-height:1.1}#card h4{font-size:20px;margin:10px 0 0;padding-top:16px;border-top:2px solid color-mix(in srgb,var(--line) 25%,transparent)}#card p,#card ul{margin:0}#card ul{padding-left:20px;display:grid;gap:8px}
+.bad{justify-self:start;padding:6px 12px;border-radius:4px;font-weight:600;font-size:15px;background:var(--c3)}.bad.b2{background:var(--c1)}.bad.b4{background:var(--c0)}.att{background:var(--stone);border-radius:6px;padding:16px;display:grid;gap:8px}.att small{color:var(--soft);font-size:15px;line-height:1.35}.att a,#card a{display:inline-block;padding:6px 0}
+@media(max-width:600px){#mode{display:grid;grid-template-columns:repeat(3,1fr)}#mode button{padding:10px 4px}}
 </style>
 <section id="sc" class="band"><div class="in"><h2>Esplora la famiglia</h2>
-<div class="top" id="mode"><button id="mt" aria-pressed="true">Albero</button><button id="mc" aria-pressed="false">Cerchio</button><button id="mh" aria-pressed="false">Nel tempo</button><button id="mf" aria-pressed="false">Ventaglio</button><button id="ml" aria-pressed="false">Linea diretta</button></div>
+<div class="top" id="mode"><button id="mp" aria-pressed="true">Persona</button><button id="mt" aria-pressed="false">Albero</button><button id="mc" aria-pressed="false">Cerchio</button><button id="mh" aria-pressed="false">Nel tempo</button><button id="mf" aria-pressed="false">Ventaglio</button><button id="ml" aria-pressed="false">Linea diretta</button></div>
 <div id="st"><div class="ct"><button id="ta" hidden>Vedi tutto</button><button id="zo" aria-label="Allontana">−</button><button id="zi" aria-label="Avvicina">+</button><button id="fs">Ingrandisci</button></div><div id="inf" aria-live="polite"></div></div>
 <div id="v" hidden></div>
 <div class="top" id="jump"><button id="g1">Francesco</button><button id="g4">Ramo Montemurro</button><button id="g5">Ramo Danuzzi</button><button id="g6">Ramo Carissimo</button><button id="g13">Ramo Perrucci</button><button id="g7">Ramo Silecchia</button><button id="g3312">I più antichi</button></div>
@@ -104,7 +114,7 @@ header svg{display:block;width:100%;height:clamp(190px,30vw,330px);margin-top:4p
 <ul class="ch" id="c0"></ul><ul class="ch" id="c1"></ul><ul class="ch" id="c2"></ul>
 <h2>La generazione di Francesco</h2><div class="sis"><div><b>Francesco Montemurro</b><small>figlio di Vincenzo e Anna</small></div><div><b>Alessandra Montemurro</b><small>sorella di Francesco, sposata con Vincenzo Di Liddo</small></div><div><b>Vincenzo Di Liddo</b><small>marito di Alessandra</small></div></div></div></section>
 
-<section id="doc" class="band"><div class="in"><h2>I documenti ritrovati</h2><p>Sono gli atti originali letti finora. Per aprirli serve un accesso gratuito a FamilySearch.</p><div class="g"><article><small>Matera, 13 maggio 1916</small><h3>Le pubblicazioni di Vincenzo e Giacinta</h3><p>Vincenzo Montemurro, 27 anni, è figlio del fu Francesco e di Maria Donata Ruggieri. Giacinta è figlia di Eustachio Ruggieri, cavamonti, e di Anna Maria Di Pede.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-99WY-3FW5">Apri il documento originale</a></p></article><article><small>Matera, 6 settembre 1923</small><h3>Il fratello che svela il nome del padre</h3><p>Giuseppe Montemurro sposa Grazia Basile. Anche sua madre è Maria Donata Ruggieri, e qui il padre è scritto per intero: Francesco Paolo.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-89WY-3HBD">Apri il documento originale</a></p></article><article><small>Altamura, febbraio 1921</small><h3>Le pubblicazioni di Raffaele e Anna</h3><p>Raffaele Carissimo, 30 anni, è figlio di Onofrio e Donata Cornacchia. Anna Perrucci, 29 anni, è figlia del fu Michelangelo.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSQG-HS2Z-Q">Apri il documento originale</a></p></article><article><small>Altamura, gennaio 1923</small><h3>Raffaele diventa ferroviere</h3><p>Alla nascita di un figlio, Raffaele “di Onofrio” non è più contadino: lavora in ferrovia. Con Anna vive in via Giordano Bruno 12.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSQY-4S49-Z">Apri il documento originale</a></p></article></div></div></section>
+<section id="doc" class="band"><div class="in"><h2>I documenti ritrovati</h2><p>Qui ci sono i più importanti, gli altri sono nelle schede delle persone. Per aprirli serve un accesso gratuito a FamilySearch.</p><div class="g"><article><small>Matera, 13 maggio 1916</small><h3>Le pubblicazioni di Vincenzo e Giacinta</h3><p>Vincenzo Montemurro, 27 anni, è figlio del fu Francesco e di Maria Donata Ruggieri. Giacinta è figlia di Eustachio Ruggieri, cavamonti, e di Anna Maria Di Pede.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-99WY-3FW5">Apri il documento originale</a></p></article><article><small>Matera, 6 settembre 1923</small><h3>Il fratello che svela il nome del padre</h3><p>Giuseppe Montemurro sposa Grazia Basile. Anche sua madre è Maria Donata Ruggieri, e qui il padre è scritto per intero: Francesco Paolo.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-89WY-3HBD">Apri il documento originale</a></p></article><article><small>Altamura, febbraio 1921</small><h3>Le pubblicazioni di Raffaele e Anna</h3><p>Raffaele Carissimo, 30 anni, è figlio di Onofrio e Donata Cornacchia. Anna Perrucci, 29 anni, è figlia del fu Michelangelo.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSQG-HS2Z-Q">Apri il documento originale</a></p></article><article><small>Altamura, gennaio 1923</small><h3>Raffaele diventa ferroviere</h3><p>Alla nascita di un figlio, Raffaele “di Onofrio” non è più contadino: lavora in ferrovia. Con Anna vive in via Giordano Bruno 12.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSQY-4S49-Z">Apri il documento originale</a></p></article><article><small>Altamura, 1875</small><h3>Una famiglia di vetturini</h3><p>Michelangelo Perrucci sposa Cecilia Losurdo. Lui è vetturino, suo padre Pietro anche, e lo era pure il padre di lei, Giuseppe. Nello stesso fascicolo ci sono i loro atti di nascita, del 1844 e del 1852.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-L93F-PC17">Apri il documento originale</a></p></article><article><small>Altamura, 1878</small><h3>L’aratore e la figlia del pastore</h3><p>Onofrio Carissimo, 25 anni, sposa Donata Cornacchia, che ne ha 18. L’atto conferma tutti e quattro i genitori: Giacomo Carissimo, Chiara Losacco, Raffaele Cornacchia e Lucia Basile.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-L93F-T68Q">Apri il documento originale</a></p></article><article><small>Altamura, 4 maggio 1908</small><h3>Due antenati nuovi</h3><p>Muore a 87 anni Maria Caterina Chiapperino. L’atto fa i nomi dei suoi genitori, che nell’albero condiviso non c’erano: Angelo Domenico Chiapperino e Rosa Martino.</p><p><a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-893N-YNZ4">Apri il documento originale</a></p></article></div></div></section>
 <style>
 #al summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;font-size:20px;border-top:2px solid var(--line)}#al .lk{min-height:40px}#al{margin-top:16px}#al .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px;padding-bottom:12px}
 #pi{background:light-dark(#1d5560,#123e4a);color:#fff}#pi a{color:#ffd9cf}#pi .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px;margin-top:22px}#pi article p{margin-top:8px}
@@ -136,12 +146,12 @@ const A='Altamura',R=`
 11|Anna Palmisetta||||1|||Cognome da ricontrollare su un documento.
 12|Raffaele Carissimo|24/11/1890||LYVJ-YHQ|1|Altamura|Contadino, poi ferroviere|Le pubblicazioni del 1921 confermano i genitori, Onofrio e Donata Cornacchia. Ebbe anche i figli Michelangelo e Giacomo. Un fratello con il suo stesso nome era nato nel 1888.|3Q9M-CSQG-HS2Z-Q
 13|Anna Perrucci|1892||P77L-9WP|1|Altamura|Contadina, poi casalinga|Diede a un figlio il nome di suo padre, Michelangelo.|3Q9M-CSQG-HS1L-H
-24|Onofrio Carissimo|21/6/1853||LYVJ-61T|1|Altamura|Contadino|Ancora in vita nel 1921. Un fratello maggiore con lo stesso nome era morto a un anno, nel 1851.|3Q9M-CSQG-HS2Z-Q
-25|Donata Cornacchia|1860|1937|LYVJ-GH5|1|Altamura|Contadina||3Q9M-CSQG-HS2Z-Q
-48|Giacomo Carissimo|1823|1912|LYVJ-V1V|2|Altamura
-49|Chiara Losacco|1826||LYVJ-RJ1|2|Altamura
-50|Raffaele Cornacchia|1828||LY5C-CMS|2|Altamura
-51|Lucia Basile|1839||LY5C-48V|2|Altamura
+24|Onofrio Carissimo|21/6/1853||LYVJ-61T|1|Altamura|Aratore e contadino|Si presentò al Comune con il suo atto di nascita e dichiarò di non saper scrivere. Un fratello maggiore con lo stesso nome era morto a un anno, nel 1851.|3QS7-L93F-T68Q
+25|Donata Cornacchia|1/3/1860|1937|LYVJ-GH5|1|Altamura|Contadina|Nacque nella casa dei genitori in strada la Trinità.|3QS7-L93F-T68Q
+48|Giacomo Carissimo|1823|1912|LYVJ-V1V|1|Altamura|Aratore|Nel 1853 abitava in strada San Vincenzo. La data di morte viene dall’albero condiviso.|3QS7-893F-T6JY
+49|Chiara Losacco|1826||LYVJ-RJ1|1|Altamura|Contadina|Sull’atto del 1853 ha 25 anni, quindi potrebbe essere nata un paio d’anni dopo la data dell’albero condiviso.|3QS7-893F-T6JY
+50|Raffaele Cornacchia|1828||LY5C-CMS|1|Altamura|Pastore, poi contadino|Era pastore nel 1860 e contadino nel 1878. Sull’atto del 1860 l’età sembra 26 anni, l’albero condiviso lo fa nascere prima.|3QSQ-G93F-TN6J
+51|Lucia Basile|1839||LY5C-48V|1|Altamura||Sull’atto del 1860 ha 18 anni: potrebbe essere nata qualche anno dopo il 1839.|3QSQ-G93F-TN6J
 96|Onofrio Carissimo|1/2/1788|25/8/1843|LY2B-5FS|2|Altamura
 97|Francesca Casiero|1791|1864|LY2B-G8L|2|Altamura
 100|Biagio Cornacchia|1795||LY5C-6YN|2|Altamura
@@ -182,16 +192,18 @@ const A='Altamura',R=`
 1657|Nunziata Santacroce|circa 1700||LDJX-R5N|4|||L’anno sembra una stima, non una data trovata su un atto.
 1660|Vito Sallicano|||P4Q3-V6P|2
 1661|Lucrezia Lomurno|||P4QQ-MKL|2
-27|Cecilia Losurdo|1852||P776-SY6|1|Altamura|Contadina|Era già morta nel 1921. Sull’atto il cognome sembra scritto Loperdo.|3Q9M-CSQG-HS1L-H
-26|Michelangelo Perrucci|31/3/1844|24/5/1897|P776-J5L|1|Altamura|Contadino|L’atto del 1921 conferma che era il padre di Anna. Le date vengono dall’albero condiviso.|3Q9M-CSQG-HS1L-H
+27|Cecilia Losurdo|1/1/1852||P776-SY6|1|Altamura|Filatrice e contadina|Era già morta nel 1916. Sugli atti il cognome è scritto anche Lojurdo e Loperdo.|3QSQ-G93F-P861
+26|Michelangelo Perrucci|31/3/1844|24/5/1897|P776-J5L|1|Altamura|Vetturino e contadino|Faceva il vetturino come suo padre, poi sugli atti risulta contadino. Nel 1881 abitava in via San Vincenzo 27. La data di morte viene dall’albero condiviso.|3QS7-L93F-PZSR
 19|Anna Maria Di Pede||||1|Matera|Casalinga|Presente nel 1916 alle pubblicazioni della figlia.|3QS7-99WY-3FW5
 18|Eustachio Ruggieri||||1|Matera|Cavamonti|Presente nel 1916 alle pubblicazioni della figlia.|3QS7-99WY-3FW5
 17|Maria Donata Ruggieri||||1|Matera|Filatrice e contadina|Ancora in vita nel 1923, al matrimonio del figlio Giuseppe.|3QS7-89WY-3HBD
 16|Francesco Paolo Montemurro||||1|Matera||Era già morto nel 1916. Il nipote Francesco Paolo, tipografo, porta il suo nome.|3QS7-89WY-3HBD
-52|Pietro Perrucci|||P3ZW-LVX|2
-53|Caterina Chiapperino|||P3Z4-YTT|2
-54|Giuseppe Losurdo|1820|1875|P778-ZX1|2|Altamura
-55|Pasqua Cifarelli|1824|1895|P778-QDH|2|Altamura
+52|Pietro Perrucci|circa 1814||P3ZW-LVX|1|Altamura|Vetturino|Nel 1844 aveva 30 anni: l’anno di nascita è calcolato da lì. Era già morto nel 1908.|3QS7-L93F-PZSR
+53|Maria Caterina Chiapperino|circa 1821|4/5/1908|P3Z4-YTT|1|Altamura|Contadina|Il suo atto di morte fa i nomi dei genitori, che nell’albero condiviso non c’erano.|3QS7-893N-YNZ4
+54|Giuseppe Losurdo|1820|1875|P778-ZX1|1|Altamura|Vetturino e contadino|Era vetturino, come Pietro Perrucci: i due consuoceri facevano lo stesso mestiere. Era già morto quando la figlia Cecilia si sposò, nel settembre 1875.|3QSQ-G93F-P861
+106|Angelo Domenico Chiapperino||||1|Altamura|Contadino|Era già morto nel 1908. Un bisnipote nato nel 1887, figlio di Michelangelo Perrucci, si chiamò Angelo Domenico come lui.|3QS7-893N-YNZ4
+107|Rosa Martino||||1|Altamura|Contadina|Era già morta nel 1908. Il suo nome compare solo nell’atto di morte della figlia.|3QS7-893N-YNZ4
+55|Pasqua Cifarelli|1824|1895|P778-QDH|1|Altamura||Dopo la morte del marito abitava con la figlia Cecilia.|3QS7-L93F-PC17
 108|Andrea Losurdo|1784|1830|P778-ZFK|2
 109|Cecilia Barbiere|||P77D-M4M|2
 110|Pasquale Cifarelli|1791|1872|PQ9F-6W7|2
@@ -223,7 +235,7 @@ P={};R.trim().split('\n').forEach(l=>{const[n,a,b,d,id,s,o,m,t,k]=l.split('|');P
 const $=i=>document.getElementById(i),no={a:'Da trovare',s:3,t:'Questo spazio si riempie quando troviamo l’atto giusto.'},y=d=>d?+(d.match(/\d{4}/)||[0])[0]:0,
 yr=p=>/circa/.test(p.b)?(p.n%2&&p.n>1?'nata':'nato')+' verso il '+y(p.b):p.b&&p.d?y(p.b)+'–'+y(p.d):p.b?'nato/a nel '.replace('o/a',p.n%2&&p.n>1?'a':'o')+y(p.b):p.d?(p.n%2?'morta':'morto')+' nel '+y(p.d):p.s==0?'date riservate':p.s==3?'?':'date da trovare',
 Q=n=>{while(n>25)n>>=1;if(n==25)return 5;if(n>>1==13)n=13;if(n==13)return 4;while(n>7)n>>=1;return n>3?n-4:n==3?2:0},G=n=>Math.floor(Math.log2(n))+1,gn=['','Francesco','Genitori','Nonni','Bisnonni','Trisnonni','6ª generazione','7ª generazione','8ª generazione','9ª generazione','10ª generazione','11ª generazione','12ª generazione'];
-let f=1,s=1,mode='t',w0=0;
+let f=1,s=1,mode='p',w0=0;
 function fan(){
  const w=Math.min(860,$('v').clientWidth),K=w<560?4:6,T=w/2-2,S=Math.PI*(w<560?1.34:1.2),cx=w/2,cy=T+2,r=w<560?[40,82,126,T]:[46,104,162,226,306,T],
  pt=(q,a)=>[(cx+q*Math.sin(a)).toFixed(1),(cy-q*Math.cos(a)).toFixed(1)].join(' ');
@@ -239,12 +251,6 @@ function fan(){
  const p=get(f),H=Math.max(cy+r[0]+4,cy-T*Math.cos(S/2)+4),x=p.a.split(' ');
  return `<svg viewBox="0 0 ${w} ${H.toFixed(0)}" role="group" aria-label="Ventaglio degli antenati di ${p.a}"><defs>${d}</defs>${o}<circle class="s" cx="${cx}" cy="${cy}" r="${r[0]-2}" data-n="${f}" tabindex="0" role="button" aria-label="${p.a}" style="cursor:pointer" fill="${s==f?'var(--red)':'var(--ink)'}"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="${Math.min(16,110/x[0].length).toFixed(1)}" style="fill:var(--bg)">${x[0]}</text></svg>`}
 const lk=n=>P[n]?`<button class="lk" data-go="${n}">${P[n].a}</button>`:'';
-function card(){
- if(E[s]){$('card').innerHTML=s=='a'?`<h3>Alessandra Montemurro</h3><dl><dt>Padre</dt><dd>${lk(2)}</dd><dt>Madre</dt><dd>${lk(3)}</dd><dt>Fratello</dt><dd>${lk(1)}</dd><dt>Marito</dt><dd>Vincenzo Di Liddo</dd></dl>`:'<h3>Vincenzo Di Liddo</h3><dl><dt>Moglie</dt><dd>Alessandra Montemurro</dd></dl>';return}
- const p=get(s),c=s>1?get(s>>1):0,sp=s>1?get(s^1):0,ma=s>1?M[s>>1]:0,ag=p.b&&p.d?y(p.d)-y(p.b):0,rows=[['Generazione',gn[G(s)]],['Nascita',p.b||(p.s==0?'riservata':'')],['Morte',p.d],['Durata',ag?`circa ${ag} anni`:''],['Matrimonio',ma?ma+(p.b?`, a circa ${y(ma)-y(p.b)} anni`:''):''],['Luogo',p.o],['Mestiere',p.m],
- ['Coniuge',sp&&sp.s!=3&&p.s!=3?lk(s^1):''],['Padre',lk(s*2)],['Madre',lk(s*2+1)],[s==1?'Sorella':'Figlio o figlia',s==1?'Alessandra Montemurro, sposata con Vincenzo Di Liddo':p.s!=3?lk(s>>1):''],
- ['Fonte',p.s==3?'':p.id?`<a href="https://www.familysearch.org/it/tree/person/${p.id}">FamilySearch ${p.id}</a>`:p.k?'':'Dato di famiglia'],['Atto',p.k?`<a href="https://www.familysearch.org/ark:/61903/3:1:${p.k}">Apri il documento</a>`:'']];
- $('card').innerHTML=`<h3>${p.a}</h3>${p.s==2?'<p class="warn">Dall’albero condiviso, da controllare sugli atti</p>':p.s==4?'<p class="warn">Collegamento dubbio, da verificare</p>':''}<dl>${rows.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${p.t?`<p>${p.t}</p>`:''}<div class="top" style="margin:0">${s!=f&&p.s!=3?'<button id="up">Riparti da questa persona</button>':''}${f>1?'<button id="dn">Scendi di una generazione</button>':''}</div>`}
 // matrimonio dei genitori di n
 const M={4:'13/5/1916 (pubblicazioni)',6:'20/2/1921 (pubblicazioni)',13:'9/10/1875',27:'29/4/1848',108:'1768',12:'21/12/1878',25:'10/10/1858',48:'20/4/1811',50:'10/10/1818',51:'19/8/1838',103:'10/4/1819',207:'22/5/1791'};
 // --- albero completo: si riorganizza attorno alla persona scelta ---
@@ -328,6 +334,78 @@ function build(){
  new ResizeObserver(()=>{if(svg.clientWidth&&Object.keys(pos).length)fly(null,aim(pos))}).observe($('st'))}
 function zoom(r,x,y){const k=Math.max(.1,Math.min(2.5,cam.k*r));r=k/cam.k;cam={k,x:x-(x-cam.x)*r,y:y-(y-cam.y)*r}}
 function keep(){const[a,b,c,d]=box(pos,ids),W=svg.clientWidth,H=svg.clientHeight,k=cam.k;cam.x=Math.min(W*.6-a*k,Math.max(W*.4-c*k,cam.x));cam.y=Math.min(H*.6-b*k,Math.max(H*.4-d*k,cam.y))}
+// --- scheda completa ---
+const S={1:'Alessandra, sposata con Vincenzo Di Liddo',6:'Michelangelo|Giacomo',8:'Giuseppe, sposò Grazia Basile nel 1923',12:'Chiara (1880–1913), sposò Tommaso Cappiello nel 1901|Lucia (1883)|Giacomo (1886)|Raffaele (1888)|Lucia (1892)|Domenico (1895)|Lucia (1897)|Maria',13:'Caterina (1876)|Pietro (1878–1932)|Pasqua (1881)|Giuseppe (1884–1888)|Angelo Domenico (1887)|Giuseppe (1888–1916)|Maria Michela (1897)',24:'Onofrio (1850–1851)',55:'Pietro Giacomo Donato (1816–1818)|Pietro (1819–1897), sposò Angela Cagnazzi|Francesco (1821–1889), sposò Concetta Cappiello|Domenico (1822–1824)|Saverio (1822)|Rosa (1827–1881), sposò Salvatore Forte|Anna (1830–1897), sposò Vincenzo Popolizio|Teresa (1833)',200:'Pompeo (1771–1817)|Massimo (1774–1857)|Antonio (1777–1865)|Angela Teresa (1779–1861)|Giuseppe (1786–1850)',201:'Giambattista (1756–1816)|Carlo (1762–1827)|Lucia (1769–1849)|Antonino (1786–1812)',203:'Saverio (1776–1837)|Evangelista (1784)',221:'Teresa (1735–1812)|Michele (1750–1829)|Michele (morto nel 1825)',223:'Lucia (1755–1835)|Maria (1779–1844)|Anna (morta nel 1828)',828:'Nicolantonio (1728–1793)|Francesco (1730)|Donato (1740)'},
+sibs=n=>S[n]?S[n].split('|'):[],
+AT={a:['Pubblicazioni di matrimonio n. 12','Matera, 13 maggio 1916','Stato civile di Matera, registro delle pubblicazioni del 1916, immagine 9 di 38. Bobina FamilySearch 007191125.','Vincenzo Montemurro, celibe, 27 anni, figlio del fu Francesco e di Maria Donata Ruggieri, filatrice. Giacinta Ruggieri, nubile, casalinga, figlia di Eustachio, cavamonti, e di Anna Maria Di Pede. I genitori di lei sono presenti e danno il consenso. Firma solo la sposa: gli altri dichiarano di non saper scrivere.','3QS7-99WY-3FW5'],
+b:['Pubblicazioni di matrimonio n. 88','Matera, 6 settembre 1923','Stato civile di Matera, registro delle pubblicazioni del 1923, immagine 46 di 94. Bobina FamilySearch 007191125.','Giuseppe Montemurro, 26 anni, figlio del fu Francesco Paolo e di Maria Donata Ruggieri, contadina, con Grazia Basile, 20 anni, figlia di Francesco Paolo, vaccaro.','3QS7-89WY-3HBD'],
+c:['Pubblicazioni di matrimonio, fascicolo n. 54','Altamura, febbraio 1921','Stato civile di Altamura, allegati ai matrimoni del 1921, immagini 94–100 di 832. Bobina FamilySearch 007851321.','Raffaele Carissimo, celibe, 30 anni, contadino, figlio di Onofrio e Donata Cornacchia, contadini. Anna Perrucci, nubile, 29 anni, contadina, figlia del fu Michelangelo e della fu Cecilia Loperdo (o Losurdo).','3Q9M-CSQG-HS2Z-Q'],
+d:['Atto di nascita n. 68','Altamura, gennaio 1923','Stato civile di Altamura, nascite del 1923, immagine 323 di 677. Bobina FamilySearch 007852609, catalogata per errore sotto Alberobello.','Raffaele Carissimo “di Onofrio”, 33 anni, ferroviere, dichiara la nascita di un figlio avuto dalla moglie Anna Perrucci, in via Giordano Bruno 12. Firma di suo pugno.','3Q9M-CSQY-4S49-Z'],
+e:['Pubblicazioni di matrimonio','Altamura, 24 novembre 1878','Stato civile di Altamura, allegati ai matrimoni del 1878, immagine 313 di 911. Bobina FamilySearch 005728472.','Onofrio Carissimo, 25 anni, aratore, figlio di Giacomo, aratore, e di Chiara Losacco, contadina. Donata Cornacchia, 18 anni, contadina, figlia di Raffaele, contadino, e di Lucia Basile.','3QS7-L93F-T68Q'],
+f:['Atto di nascita n. 289','Altamura, 22 giugno 1853','Estratto negli allegati ai matrimoni del 1878, immagine 311 di 911. Bobina FamilySearch 005728472.','La levatrice Lucia Moramarco presenta Onofrio, nato il giorno prima da Chiara Losacco, 25 anni, e da Giacomo Carissimo, 30 anni, aratore.','3QS7-893F-T6JY'],
+g:['Atto di nascita n. 139','Altamura, 1 marzo 1860','Estratto negli allegati ai matrimoni del 1878, immagine 312 di 911. Bobina FamilySearch 005728472.','La levatrice Teresa Direnzo presenta Donata, nata quel giorno in strada la Trinità da Lucia Basile, 18 anni, e da Raffaele Cornacchia, pastore.','3QSQ-G93F-TN6J'],
+h:['Atto di nascita n. 155','Altamura, 31 marzo 1844','Estratto negli allegati ai matrimoni del 1875, immagine 2933 di 3135. Il registro è catalogato sotto Alberobello e Valenzano.','Pietro Perrucci, 30 anni, vetturino, presenta Michelangelo, nato quel giorno da sua moglie Maria Caterina Chiapperino, 23 anni.','3QS7-L93F-PZSR'],
+i:['Atto di nascita n. 4','Altamura, 3 gennaio 1852','Estratto negli allegati ai matrimoni del 1875, immagine 2934 di 3135. Il registro è catalogato sotto Alberobello e Valenzano.','La levatrice Lucia Moramarco presenta Cecilia, nata il primo gennaio da Pasqua Cifarelli e da Giuseppe Losurdo, 30 anni, vetturino.','3QSQ-G93F-P861'],
+j:['Pubblicazioni di matrimonio, fascicolo n. 81','Altamura, 5 settembre 1875','Allegati ai matrimoni del 1875, immagine 2935 di 3135. Il registro è catalogato sotto Alberobello e Valenzano.','Michelangelo Perrucci, 31 anni, vetturino, figlio di Pietro, vetturino, e di Caterina Chiapperino. Cecilia Losurdo, 23 anni, figlia del fu Giuseppe, vetturino, e di Pasqua Cifarelli, che abita con lei.','3QS7-L93F-PC17'],
+k:['Atto di nascita n. 198','Altamura, 29 marzo 1881','Estratto negli allegati ai matrimoni del 1905, immagine 757 di 1410. Bobina FamilySearch 005733841.','Michelangelo Perrucci, contadino, dichiara la nascita della figlia Pasqua, avuta il 26 marzo in via San Vincenzo 27 dalla moglie Cecilia Losurdo, contadina.','3QS7-893N-GFL1'],
+l:['Atto di nascita di Pietro Perrucci','Altamura, 12 luglio 1878','Estratto negli allegati ai matrimoni del 1906, immagine 485 di 935. Bobina FamilySearch 005733852.','Michelangelo dichiara la nascita del figlio Pietro, avuto il giorno prima dalla moglie Cecilia Losurdo, filatrice.','3QSQ-G93N-L9Q2-J'],
+m:['Atto di morte n. 158','Altamura, 4 maggio 1908','Stato civile di Altamura, morti del 1908, immagine 1913 di 3183. Il registro è catalogato sotto Bari.','Muore a 87 anni Maria Caterina Chiapperino, contadina, vedova di Pietro Perrucci, figlia del fu Angelo Domenico e della fu Rosa Martino, contadini.','3QS7-893N-YNZ4'],
+n:['Atto di morte n. 498','Altamura, 4 agosto 1916','Stato civile di Altamura, morti del 1916, immagine 131 di 234. Bobina FamilySearch 005738353.','Muore Giuseppe Perrucci, contadino, celibe, figlio del fu Michelangelo e della fu Cecilia Losurdo. Uno dei dichiaranti è Pietro Perrucci, 38 anni.','3QS7-893N-TH3H'],
+o:['Pubblicazioni di matrimonio','Altamura, settembre 1880','Allegati ai matrimoni del 1880, immagine 378 di 1485. Bobina FamilySearch 005728485.','Lucia Losurdo, 23 anni, sorella di Cecilia, sposa Vincenzo Perrucci. È figlia del fu Giuseppe, contadino, e di Pasqua Cifarelli.','3QS7-893F-84D2']},
+DO={8:'a',9:'a',16:'ab',17:'ab',18:'a',19:'a',12:'cd',13:'cd',24:'efcd',25:'egc',26:'hjlkcn',27:'ijlkcn',48:'fe',49:'fe',50:'ge',51:'ge',52:'hjm',53:'mhj',54:'ijo',55:'ijo',106:'m',107:'m'},
+AL={8:1916,9:1916,12:1923,13:1923,17:1923,18:1916,19:1916,24:1921,49:1878,50:1878,51:1878,52:1875},
+ME=[[/tipografo/i,'Il tipografo componeva e stampava libri, giornali, manifesti e moduli. In famiglia si ricorda che lavorava alla tipografia Montemurro, senza esserne il proprietario.'],[/ferroviere/i,'La ferrovia Bari–Altamura–Matera era stata aperta il 9 agosto 1915. Un atto del 1925 precisa che faceva il frenatore, cioè manovrava i freni dei vagoni. Non è scritto per quale ferrovia lavorasse.','https://ferrovieappulolucane.it/en/the-railways/history-and-development/','Storia delle Ferrovie Appulo Lucane'],[/cavamonti/i,'Il cavamonti estraeva la pietra dalle cave. Quella di Matera è una roccia chiara e tenera che tutti chiamano tufo, la stessa in cui sono scavati i Sassi.'],[/vetturin/i,'Il vetturino trasportava persone e merci con il carro o la carrozza. Prima della ferrovia era il modo per muoversi tra Altamura, Matera e Bari.'],[/arator/i,'L’aratore lavorava la terra con l’aratro tirato dagli animali.'],[/pastore/i,'Il pastore portava le greggi al pascolo. Sull’atto non è scritto se le pecore fossero sue.'],[/filatrice/i,'La filatrice lavorava a casa o a giornata, trasformando lana, lino o cotone in filo.'],[/contadin/i,'Nei registri dell’epoca “contadino” indicava chi lavorava la terra, quasi sempre di altri. Sugli atti non è scritto se ne avesse di propria.'],[/casalinga/i,'“Casalinga” è la parola usata sull’atto.']],
+EV=[[1799,'Il 10 maggio le truppe del cardinale Ruffo entrano ad Altamura e la saccheggiano, dopo la rivolta repubblicana. Da allora la città è detta “Leonessa di Puglia”.','','https://sigecweb.beniculturali.it/sigec/item/print/ICCD3507455','Catalogo dei beni culturali'],
+[1806,'Giuseppe Bonaparte toglie a Matera il titolo di capoluogo della Basilicata e lo dà a Potenza.','','https://it.wikivoyage.org/wiki/Matera','Wikivoyage, Matera'],
+[1809,'Nel Regno di Napoli comincia lo stato civile: da qui in poi nascite, matrimoni e morti si trovano nei registri comunali.'],
+[1861,'Nasce il Regno d’Italia.'],[1915,'Apre la ferrovia Bari–Altamura–Matera. Pochi mesi prima l’Italia era entrata nella Grande Guerra.','','https://ferrovieappulolucane.it/en/the-railways/history-and-development/','Ferrovie Appulo Lucane'],
+[1927,'Matera diventa capoluogo di provincia.','','https://it.wikivoyage.org/wiki/Matera','Wikivoyage, Matera']],
+ve=(x,g)=>/circa/.test(x||'')?'verso il '+y(x):/\//.test(x||'')?(/^(8|11|1)\//.test(x)?'l’':'il ')+x.split('/').map((q,i)=>i==1?'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ')[q-1]:q).join(' '):'nel '+x,
+kin=n=>{if(n=='a')return'sorella di Francesco';if(n=='v')return'cognato di Francesco';if(n==1)return'il punto di partenza';const g=G(n),f=n%2;return(['','','padre|madre','nonno|nonna','bisnonno|bisnonna','trisnonno|trisnonna','quadrisnonno|quadrisnonna'][g]||'antenato|antenata').split('|')[f]+' di Francesco'+(g>6?', '+gn[g]:'')},
+par=n=>n=='a'?[2,3]:n=='v'?[]:[2*n,2*n+1],coni=n=>n=='a'?'v':n=='v'?'a':n>1&&P[n^1]?n^1:0,kid=n=>typeof n!='number'||n<2?[]:n<4?[1,'a']:[n>>1],
+fino=n=>{let m=Math.max(y(P[n].d),AL[n]||0);const c=n>1?P[n>>1]:0;if(c&&!y(P[n].d)){if(c.s)m=Math.max(m,y(c.b));m=Math.max(m,y(M[n>>1])&&n!=16&&n!=26&&n!=27?y(M[n>>1]):0);for(const t of sibs(n>>1))m=Math.max(m,y(t))}return m};
+function card(){
+ const n=s,p=get(n),C=$('card');if(p.s==3){C.innerHTML='<h3>Da trovare</h3><p>Questo spazio si riempie quando troviamo l’atto giusto.</p>';return}
+ const w=p.n%2&&p.n>1||n=='a',nome=p.a.split(' ').slice(0,/ (Di|Lo) /.test(p.a)?-2:-1).join(' '),pa=par(n).filter(m=>P[m]),co=coni(n),ma=typeof n=='number'&&n>1?M[n>>1]:0,num=typeof n=='number',fr=num?sibs(n):[],fi=num&&n>1?sibs(n>>1):[];
+ let h=`<h3>${p.a}</h3><p>${kin(n)[0].toUpperCase()+kin(n).slice(1)}</p>`,b=[];
+ h+=p.s==0?'<span class="bad">Dato di famiglia, date riservate</span>':p.s==4?'<span class="bad b4">Collegamento dubbio</span>':p.s==2?'<span class="bad b2">Da albero condiviso, atto non ancora visto</span>':DO[n]?'<span class="bad">Confermato da un documento originale</span>':'<span class="bad">Dato di famiglia</span>';
+ if(p.s){
+  let t=p.b?`${nome} nacque ${ve(p.b)}${p.o?(p.o[0]=='A'?' ad ':' a ')+p.o:''}`:`Di ${nome} non conosciamo ancora la data di nascita`;
+  if(pa.length)t+=(p.b?', ':'. Era ')+(w?'figlia':'figlio')+' di '+pa.map(m=>P[m].a).join(' e di ');b.push(t+'.');
+  if(co&&get(co).s!=3)b.push(ma?`Si sposò ${/pubbl/.test(ma)?'nel '+y(ma):ve(ma)} con ${P[co].a}${p.b?`, a circa ${y(ma)-y(p.b)} anni`:''}.`:`Era ${w?'moglie':'marito'} di ${P[co].a}.`);
+  if(n>1&&fi.length)b.push(`Conosciamo ${fi.length+1} dei suoi figli.`);
+  if(p.d)b.push(`Morì ${ve(p.d)}${y(p.b)?`, a circa ${y(p.d)-y(p.b)} anni`:''}.`);
+  else if(AL[n])b.push(`Era ancora in vita nel ${AL[n]}.`)}
+ else b.push(n==1||!num?'Le informazioni sulle persone in vita restano riservate.':(p.o?'Nata a '+p.o+'. ':'')+'Le date restano riservate.');
+ if(p.t)b.push(p.t);h+=`<p>${b.join(' ')}</p>`;
+ if(p.m){h+=`<h4>Cosa faceva</h4><p><b>${p.m}</b></p>`;const q=ME.filter(x=>x[0].test(p.m));h+=q.map(x=>`<p>${x[1]}${x[2]?` <a href="${x[2]}">${x[3]}</a>`:''}</p>`).join('')}
+ else if(p.s)h+=`<h4>Cosa faceva</h4><p>Non lo sappiamo ancora. Il mestiere di solito è scritto sugli atti di nascita dei figli e di matrimonio.</p>`;
+ const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(fr.length)h+=`<h4>Fratelli e sorelle</h4>${li(fr)}`;
+ if(n>1&&num){const c=n>>1;h+=`<h4>Figli</h4>${li([`<button class="lk" style="display:inline" data-go="${c}">${P[c].a}</button>, da cui discende Francesco`.replace(', da cui discende Francesco',c==1?'':', da cui discende Francesco'),...fi])}`}
+ if(p.s&&y(p.b)){const e=EV.filter(v=>v[0]>=y(p.b)&&v[0]<=fino(n));
+  h+=`<h4>Nel suo tempo</h4>`+(e.length?li(e.map(v=>`<b>${v[0]}.</b> ${v[1]} ${v[0]-y(p.b)<2?'Era in fasce.':`Aveva circa ${v[0]-y(p.b)} anni.`}${v[3]?` <a href="${v[3]}">${v[4]}</a>`:''}`))+'<p>Sono fatti avvenuti mentre era in vita. Nessun documento dice se vi prese parte.</p>':'<p>Nessuno dei grandi fatti locali raccolti finora cade negli anni in cui sappiamo che era in vita.</p>')}
+ h+='<h4>Da dove viene l’informazione</h4>';
+ for(const k of DO[n]||''){const a=AT[k];h+=`<div class="att"><b>${a[0]}</b><small>${a[1]}</small><p>${a[3]}</p><small>${a[2]}</small><a href="https://www.familysearch.org/ark:/61903/3:1:${a[4]}">Apri il documento originale</a></div>`}
+ if(p.id)h+=`<div class="att"><b>Albero condiviso di FamilySearch</b><small>Codice ${p.id}</small><p>${DO[n]?'Da qui vengono le altre date e i parenti che gli atti qui sopra non riportano.':'Nome, date e parentele sono stati inseriti da altri utenti. L’atto originale non è ancora stato controllato.'}</p><a href="https://www.familysearch.org/it/tree/person/${p.id}">Apri la scheda su FamilySearch</a></div>`;
+ if(!p.id&&!DO[n])h+='<p>Raccontato dalla famiglia.</p>';
+ if(p.s&&num){const Mt=n>=8&&n<10||n>=16&&n<20||n==4,q=y(p.b),l=Mt?'Matera':'Altamura';h+=`<h4>Cosa cercare ancora</h4><p>${n>23&&n<28?(p.d?`Il suo atto di morte del ${y(p.d)}, per confermare la data.`:'Il suo atto di morte, che ancora manca.'):!q?`Un atto con la sua età, per risalire all’anno di nascita. Il primo posto dove guardare è lo stato civile di ${n==10||n==11?'Montalbano Jonico':l}.`:q>=1809?`Il suo atto di nascita, nei registri dello stato civile di ${l} del ${q}.`:`Il suo atto di battesimo. È ${w?'nata':'nato'} prima del 1809, quando lo stato civile non c’era: bisogna chiedere agli archivi delle parrocchie${p.d&&y(p.d)>1808?`. L’atto di morte del ${y(p.d)} può dare età e genitori`:''}.`}</p>`}
+ C.innerHTML=h}
+// --- vista persona: genitori sopra, figli sotto ---
+const gr=n=>`--k:var(--c${typeof n=='number'?Q(n):0})`,
+pe=(n,t)=>{const p=get(n);return p.s==3?`<div class="pe no">${t}<small>da trovare</small></div>`:`<button class="pe${p.s==2||p.s==4?' pb':''}" style="${gr(n)}" data-p="${n}">${p.a}<small>${yr(p)}</small></button>`};
+function persona(){
+ const n=s,p=get(n),pa=par(n),co=coni(n),ki=kid(n);let v=[];if(typeof n=='number')for(let m=n;m;m>>=1)v.unshift(m);else v=[1,n];
+ $('v').innerHTML=`<div class="pv"><div class="cerca"><input id="q" type="search" placeholder="Cerca un nome" aria-label="Cerca un nome" autocomplete="off"><div id="ris"></div></div>
+ <div class="via" aria-label="Percorso da Francesco">${v.map(m=>`<button style="${gr(m)}" data-p="${m}" ${m==n?'aria-current="true"':''}>${get(m).a.split(' ')[0]}</button>`).join('')}</div>
+ ${pa.length?`<p class="lv">Sopra: i genitori</p><div class="duo">${pe(pa[0],'Padre')}${pe(pa[1],'Madre')}</div><div class="fil"></div>`:''}
+ <div class="ora"><b>${p.a}</b><span>${yr(p)}</span><span>${kin(n)}</span></div>
+ ${co?`<p class="con">${n=='a'||co!='a'&&co%2==0?'con il marito':'con la moglie'} <button class="lk" data-p="${co}">${get(co).a}</button></p>`:''}
+ ${ki.length?`<div class="fil"></div><p class="lv">Sotto: ${ki.length>1?'i figli':'il figlio o la figlia'}</p><div class="duo ${ki.length>1?'':'uno'}">${ki.map(k=>pe(k)).join('')}</div>`:''}</div>`;
+ const c=$('v').querySelector('[aria-current]');c.parentNode.scrollLeft=c.offsetLeft-120}
+const vai=(n,su)=>{all=false;f=s=n;draw();try{history.pushState(n,'','#'+n)}catch{}if(su!==false)$('sc').scrollIntoView()};
+addEventListener('popstate',()=>{const h=location.hash.slice(1);if(get(h).s!=3){all=false;f=s=isNaN(h)?h:+h;draw()}});
+document.addEventListener('input',e=>{if(e.target.id!='q')return;const t=e.target.value.toLowerCase().trim().split(/\s+/);$('ris').innerHTML=t[0].length<2?'':ids.filter(n=>t.every(w=>get(n).a.toLowerCase().includes(w))).slice(0,30).map(n=>`<button data-p="${n}">${get(n).a} <small>${yr(get(n))}</small></button>`).join('')||'<button disabled>Nessun nome trovato</button>'});
 const full=v=>{$('st').classList.toggle('full',v);document.body.style.overflow=v?'hidden':'';$('fs').textContent=v?'Chiudi':'Ingrandisci'},
 pick=n=>{all=false;f=s=n;draw()};
 function line(){
@@ -335,12 +413,12 @@ function line(){
  for(;n>=1;n>>=1){const p=P[n],c=n>1?P[n^1]:0,m=M[n>>1];
   h+=`<li style="--k:var(--c${Q(n)})"><button data-go="${n}"><small>${gn[G(n)]}</small><b>${p.a}</b><span>${yr(p)}</span></button>${c&&n>1?`<p>${n%2?'con il marito':'con la moglie'} <button class="lk" data-go="${n^1}">${c.a}</button>${m?', matrimonio '+m.split('/').pop():''}</p>`:''}</li>`}
  const e=$('v');e.innerHTML=`<p class="lt">${G(n0)} generazioni, da <b>${P[n0].a}</b> fino a Francesco.</p><ol class="lin">${h}</ol>`}
-function draw(){const t='tch'.includes(mode);$('st').hidden=!t;$('v').hidden=t;if(t)focusT();else if(mode=='l')line();else{if(typeof s!='number')f=s=1;$('v').innerHTML=fan()}card()}
+function draw(){const t='tch'.includes(mode);$('st').hidden=!t;$('v').hidden=t;$('jump').hidden=mode=='p';if(t)focusT();else if(mode=='p')persona();else if(mode=='l')line();else{if(typeof s!='number')f=s=1;$('v').innerHTML=fan()}card()}
 const go=n=>{if(mode!='f')pick(n);else{f=s=n;draw()}},show=n=>{if(mode!='f')pick(n);else{s=n;if(G(n)-G(f)>3||n>>(G(n)-G(f))!=f)f=Math.max(1,n>>1);draw()}$('sc').scrollIntoView()};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-n],button');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-n],button');if(!t)return;const d=t.dataset;if(d.p){vai(isNaN(d.p)?d.p:+d.p);return}if(mode=='p'&&d.go){vai(+d.go);return}
  if(d.n){s=+d.n;draw();document.querySelector(`#v [data-n="${s}"]`)?.focus({preventScroll:true})}else if(d.go){if(t.closest('.lin')&&+d.go!=s)pick(+d.go);else show(+d.go)}
- else if(t.id=='up')go(s);else if(t.id=='ta'){all=true;f=s=1;draw()}else if(t.id=='zi'||t.id=='zo'){const c={...cam};zoom(t.id=='zi'?1.5:1/1.5,svg.clientWidth/2,svg.clientHeight/2);keep();const e=cam;cam=c;fly(null,e)}else if(t.id=='fs')full(!$('st').classList.contains('full'));else if(t.id=='sch'){full(false);$('card').scrollIntoView({block:'center'})}else if(t.id=='dn')go(f>>1);
- else if(/^m[tchfl]$/.test(t.id)){mode=t.id[1];if(mode=='f'&&typeof s!='number')f=s=1;for(const c of'tchfl')$('m'+c).setAttribute('aria-pressed',mode==c);draw()}
+ else if(t.id=='up')go(s);else if(t.id=='ta'){all=true;f=s=1;draw()}else if(t.id=='zi'||t.id=='zo'){const c={...cam};zoom(t.id=='zi'?1.5:1/1.5,svg.clientWidth/2,svg.clientHeight/2);keep();const e=cam;cam=c;fly(null,e)}else if(t.id=='fs')full(!$('st').classList.contains('full'));else if(t.id=='sch'){full(false);$('mp').click();$('sc').scrollIntoView()}else if(t.id=='dn')go(f>>1);
+ else if(/^m[ptchfl]$/.test(t.id)){mode=t.id[1];if(mode=='f'&&typeof s!='number')f=s=1;for(const c of'ptchfl')$('m'+c).setAttribute('aria-pressed',mode==c);draw()}
  else if(t.id[0]=='g')go(+t.id.slice(1))});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')full(false);const q=e.target.dataset?.t;if(q&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(isNaN(q)?q:+q);return}if((e.key=='Enter'||e.key==' ')&&e.target.matches('path[data-n],circle[data-n]')){e.preventDefault();s=+e.target.dataset.n;draw();document.querySelector(`#v [data-n="${s}"]`).focus()}});
 const L=Object.values(P),old=L.filter(p=>p.b&&p.d).sort((a,b)=>y(b.d)-y(b.b)-y(a.d)+y(a.b))[0],mx=Math.max(...L.map(p=>G(p.n)));
@@ -351,5 +429,5 @@ $('ln').innerHTML=`<div class="ev">${[[1799,'Rivolta di Altamura'],[1861,'Unità
 const ch=(i,a,c)=>$(i).innerHTML=a.map(n=>`<li style="background:var(--c${c})"><b>${P[n].a}</b>${yr(P[n])}</li>`).join('');
 ch('c0',[16,4,1],0);ch('c1',[386,96,24,6],2);ch('c2',[202,50,12],1);
 $('al').innerHTML=Array.from({length:mx},(_,i)=>`<details${i<4?' open':''}><summary>${gn[i+1]}</summary><div class="gr">${L.filter(p=>G(p.n)==i+1).map(p=>`<button class="lk" data-go="${p.n}">${p.a}</button>`).join('')}</div></details>`).join('');
-const ro=new ResizeObserver(()=>{const w=$('v').clientWidth;if(w&&w!=w0){w0=w;if(mode=='f')draw()}});ro.observe($('v'));draw();
+const ro=new ResizeObserver(()=>{const w=$('v').clientWidth;if(w&&w!=w0){w0=w;if(mode=='f')draw()}});ro.observe($('v'));{const h=location.hash.slice(1);if(h&&get(h).s!=3)f=s=isNaN(h)?h:+h}draw();
 }</script></body></html>
