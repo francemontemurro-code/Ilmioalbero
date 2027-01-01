@@ -21,8 +21,8 @@ header svg{display:block;width:100%;height:clamp(190px,30vw,330px);margin-top:4p
 .demo{background:var(--ink);color:var(--bg);font-size:15px;padding:8px 0}
 .a{fill:light-dark(#f8ebc6,#54706f)}.b{fill:light-dark(#eed596,#3f5b5d)}.c{fill:light-dark(#dcbb73,#304b4f)}.w{fill:light-dark(#2a5561,#ffd98a)}.r{fill:light-dark(#c9341f,#a8493b)}.f{fill:light-dark(#cfe4dc,#1b4f5a)}
 </style>
-<div class="demo"><div class="in">I nomi con il bordo tratteggiato vengono da un albero condiviso e vanno ancora controllati sugli atti.</div></div>
-<header><div class="in"><h1>Albero dei Montemurro</h1><p>Dodici generazioni, da oggi fino al Seicento. Cerca un nome, sali ai genitori, scendi ai figli.</p></div>
+<div class="demo"><div class="in">I nomi con il bordo tratteggiato sono ancora da controllare.</div></div>
+<header><div class="in"><h1>Albero dei Montemurro</h1><p>Chi erano i nostri nonni, i bisnonni e quelli prima di loro. Tocca un pulsante per cominciare.</p><button id="tx" aria-pressed="false">Testo più grande</button></div>
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrazione delle case in pietra di Matera con il campanile">
 <defs>
 <g id="h"><path class="a" d="M0 0h70v90H0z"/><path class="c" d="M70 0l22 10v80H70z"/><path class="b" d="M-4-5h78v8H-4z"/><path class="w" d="M12 20h12v17H12zM44 20h12v17H44zM28 90V62a9 9 0 0 1 18 0v28z"/></g>
@@ -81,13 +81,21 @@ header svg{display:block;width:100%;height:clamp(190px,30vw,330px);margin-top:4p
 #card{max-width:720px;margin-inline:auto;gap:16px;padding:22px}#card h3{font-size:28px;line-height:1.1}#card h4{font-size:20px;margin:10px 0 0;padding-top:16px;border-top:2px solid color-mix(in srgb,var(--line) 25%,transparent)}#card p,#card ul{margin:0}#card ul{padding-left:20px;display:grid;gap:8px}
 .bad{justify-self:start;padding:6px 12px;border-radius:4px;font-weight:600;font-size:15px;background:var(--c3)}.bad.b2{background:var(--c1)}.bad.b4{background:var(--c0)}.att{background:var(--stone);border-radius:6px;padding:16px;display:grid;gap:8px}.att small{color:var(--soft);font-size:15px;line-height:1.35}.att a,#card a{display:inline-block;padding:6px 0}
 @media(max-width:600px){#mode{display:grid;grid-template-columns:repeat(3,1fr)}#mode button{padding:10px 4px}}
+.casa{max-width:620px;margin:0 auto}.casa h3{font-size:22px;margin:30px 0 10px}.gro{display:block;width:100%;border:0;border-radius:10px;background:var(--red);color:var(--bg);padding:18px 20px;min-height:84px;text-align:start;margin-top:10px;font-size:25px;font-weight:700;line-height:1.15}.gro small{display:block;font-size:18px;font-weight:400;margin-top:5px}.gro.alt{background:var(--ink)}
+.pe em{display:block;font-style:normal;font-weight:400;font-size:16px;margin-bottom:3px}.pe{font-size:20px;min-height:100px}.pe small{font-size:16px}.lv{font-size:18px;color:var(--ink)}.cerca input{font-size:19px;min-height:56px}.cerca{margin:0}
+#barra{position:fixed;inset:auto 0 0;z-index:40;background:var(--ink);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}#barra[hidden]{display:none}#barra div{max-width:620px;margin:auto;display:flex;gap:9px}#barra button{flex:1;border:0;border-radius:8px;min-height:54px;font-size:20px;font-weight:700;background:var(--bg);color:var(--ink)}#barra .av{background:var(--red);color:var(--bg);flex:1.4}body.nav{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+#card{font-size:19px}#card[hidden],#mode[hidden],#tt[hidden]{display:none}#card details{border-top:2px solid color-mix(in srgb,var(--line) 25%,transparent)}#card summary{cursor:pointer;min-height:56px;padding:14px 0;font-size:20px;font-weight:700}#card details>div{display:grid;gap:14px;padding-bottom:14px}#card{gap:14px}#card h4+p{margin-top:-4px}#card .bad{font-size:17px}
+.passo{max-width:720px;margin:0 auto;font-size:19px}.passo b{font-size:22px}.passo i{display:block;height:10px;border-radius:5px;background:var(--card);margin-top:8px;overflow:hidden}.passo i::before{content:"";display:block;height:100%;width:var(--w);background:var(--red)}
+#tx{border:0;border-radius:8px;background:var(--ink);color:var(--bg);min-height:48px;padding:8px 16px;font-size:18px;font-weight:600;margin-top:14px}body.big #v,body.big #card,body.big .blk>div,body.big #tt{zoom:1.2}
+.blk>summary{cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:64px;list-style:none}.blk>summary::-webkit-details-marker{display:none}.blk>summary::after{content:"Apri";flex:none;font-weight:700;font-size:17px;border:2px solid;border-radius:6px;padding:6px 12px}.blk[open]>summary::after{content:"Chiudi"}.blk h2{font-size:24px}.blk>div{padding:8px 0 26px}.band:not(#sc){padding-block:6px;border-top:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
 </style>
-<section id="sc" class="band"><div class="in"><h2>Esplora la famiglia</h2>
-<div class="top" id="mode"><button id="mp" aria-pressed="true">Persona</button><button id="mt" aria-pressed="false">Albero</button><button id="mc" aria-pressed="false">Cerchio</button><button id="mh" aria-pressed="false">Nel tempo</button><button id="mf" aria-pressed="false">Ventaglio</button><button id="ml" aria-pressed="false">Linea diretta</button></div>
+<section id="sc" class="band"><div class="in"><h2 id="tt">Da dove vuoi cominciare?</h2>
+<div class="top" id="mode" hidden><button id="mp" hidden aria-pressed="false">Persona</button><button id="mt" aria-pressed="false">Albero</button><button id="mc" aria-pressed="false">Cerchio</button><button id="mh" aria-pressed="false">Nel tempo</button><button id="mf" aria-pressed="false">Ventaglio</button><button id="ml" aria-pressed="false">Linea diretta</button></div>
 <div id="st"><div class="ct"><button id="ta" hidden>Vedi tutto</button><button id="zo" aria-label="Allontana">−</button><button id="zi" aria-label="Avvicina">+</button><button id="fs">Ingrandisci</button></div><div id="inf" aria-live="polite"></div></div>
 <div id="v" hidden></div>
 <div class="top" id="jump"><button id="g1">Francesco</button><button id="g4">Ramo Montemurro</button><button id="g5">Ramo Danuzzi</button><button id="g6">Ramo Carissimo</button><button id="g13">Ramo Perrucci</button><button id="g7">Ramo Silecchia</button><button id="g3312">I più antichi</button></div>
 <div id="card" aria-live="polite"></div></div></section>
+<nav id="barra" aria-label="Spostati" hidden><div><button data-a="b">Indietro</button><button data-a="i">Inizio</button><button class="av" data-a="a">Avanti</button></div></nav>
 
 <style>
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:20px 0 30px}.nums b{display:block;font-size:46px;line-height:1}
@@ -242,7 +250,7 @@ P={};R.trim().split('\n').forEach(l=>{const[n,a,b,d,id,s,o,m,t,k]=l.split('|');P
 const $=i=>document.getElementById(i),no={a:'Da trovare',s:3,t:'Questo spazio si riempie quando troviamo l’atto giusto.'},y=d=>d?+(d.match(/\d{4}/)||[0])[0]:0,
 yr=p=>/circa/.test(p.b)?(p.n%2&&p.n>1?'nata':'nato')+' verso il '+y(p.b):p.b&&p.d?y(p.b)+'–'+y(p.d):p.b?'nato/a nel '.replace('o/a',p.n%2&&p.n>1?'a':'o')+y(p.b):p.d?(p.n%2?'morta':'morto')+' nel '+y(p.d):p.s==0?'date riservate':p.s==3?'?':'date da trovare',
 Q=n=>{while(n>25)n>>=1;if(n==25)return 5;if(n>>1==13)n=13;if(n==13)return 4;while(n>7)n>>=1;return n>3?n-4:n==3?2:0},G=n=>Math.floor(Math.log2(n))+1,gn=['','Francesco','Genitori','Nonni','Bisnonni','Trisnonni','6ª generazione','7ª generazione','8ª generazione','9ª generazione','10ª generazione','11ª generazione','12ª generazione'];
-let f=1,s=1,mode='p',w0=0;
+let f=1,s=1,mode='i',w0=0;
 function fan(){
  const w=Math.min(860,$('v').clientWidth),K=w<560?4:6,T=w/2-2,S=Math.PI*(w<560?1.34:1.2),cx=w/2,cy=T+2,r=w<560?[40,82,126,T]:[46,104,162,226,306,T],
  pt=(q,a)=>[(cx+q*Math.sin(a)).toFixed(1),(cy-q*Math.cos(a)).toFixed(1)].join(' ');
@@ -376,8 +384,8 @@ fino=n=>{let m=Math.max(y(P[n].d),AL[n]||0);const c=n>1?P[n>>1]:0;if(c&&!y(P[n].
 function card(){
  const n=s,p=get(n),C=$('card');if(p.s==3){C.innerHTML='<h3>Da trovare</h3><p>Questo spazio si riempie quando troviamo l’atto giusto.</p>';return}
  const w=p.n%2&&p.n>1||n=='a',nome=p.a.split(' ').slice(0,/ (Di|Lo) /.test(p.a)?-2:-1).join(' '),pa=par(n).filter(m=>P[m]),co=coni(n),ma=typeof n=='number'&&n>1?M[n>>1]:0,num=typeof n=='number',fr=num?sibs(n):[],fi=num&&n>1?sibs(n>>1):[];
- let h=`<h3>${p.a}</h3><p>${kin(n)[0].toUpperCase()+kin(n).slice(1)}</p>`,b=[];
- h+=p.s==0?'<span class="bad">Dato di famiglia, date riservate</span>':p.s==4?'<span class="bad b4">Collegamento dubbio</span>':p.s==2?'<span class="bad b2">Da albero condiviso, atto non ancora visto</span>':DO[n]?'<span class="bad">Confermato da un documento originale</span>':'<span class="bad">Dato di famiglia</span>';
+ let h=`<h3>${p.a}</h3><p>${(x=>x[0].toUpperCase()+x.slice(1))(kin(n))}${num&&n>7?`, ${lega(n)}`:''}</p>`,b=[];
+ h+=p.s==0?'<span class="bad">Persona di famiglia</span>':p.s==4?'<span class="bad b4">Parentela incerta</span>':p.s==2?'<span class="bad b2">Da controllare: il documento manca</span>':DO[n]?'<span class="bad">Sicuro: c’è il documento</span>':'<span class="bad">Ricordo di famiglia</span>';
  if(p.s){
   let t=p.b?`${nome} nacque ${ve(p.b)}${p.o?(p.o[0]=='A'?' ad ':' a ')+p.o:''}`:`Di ${nome} non conosciamo ancora la data di nascita`;
   if(pa.length)t+=(p.b?', ':'. Era ')+(w?'figlia':'figlio')+' di '+pa.map(m=>P[m].a).join(' e di ');b.push(t+'.');
@@ -393,29 +401,42 @@ function card(){
  if(fr.length)h+=`<h4>Fratelli e sorelle</h4>${li(fr)}`;
  if(n>1&&num){const c=n>>1;h+=`<h4>Figli</h4>${li([`<button class="lk" style="display:inline" data-go="${c}">${P[c].a}</button>, da cui discende Francesco`.replace(', da cui discende Francesco',c==1?'':', da cui discende Francesco'),...fi])}`}
  if(p.s&&y(p.b)){const e=EV.filter(v=>v[0]>=y(p.b)&&v[0]<=fino(n));
-  h+=`<h4>Nel suo tempo</h4>`+(e.length?li(e.map(v=>`<b>${v[0]}.</b> ${v[1]} ${v[0]-y(p.b)<2?'Era in fasce.':`Aveva circa ${v[0]-y(p.b)} anni.`}${v[3]?` <a href="${v[3]}">${v[4]}</a>`:''}`))+'<p>Sono fatti avvenuti mentre era in vita. Nessun documento dice se vi prese parte.</p>':'<p>Nessuno dei grandi fatti locali raccolti finora cade negli anni in cui sappiamo che era in vita.</p>')}
- if(WN(n))h+='<h4>Fuori dai registri</h4>'+WN(n);
- h+='<h4>Da dove viene l’informazione</h4>';
+  h+=`<h4>Cosa succedeva in quegli anni</h4>`+(e.length?li(e.map(v=>`<b>${v[0]}.</b> ${v[1]} ${v[0]-y(p.b)<2?'Era in fasce.':`Aveva circa ${v[0]-y(p.b)} anni.`}${v[3]?` <a href="${v[3]}">${v[4]}</a>`:''}`))+'<p>Sono fatti avvenuti mentre era in vita. Nessun documento dice se vi prese parte.</p>':'<p>Nessuno dei grandi fatti locali raccolti finora cade negli anni in cui sappiamo che era in vita.</p>')}
+ if(WN(n))h+='<h4>Curiosità</h4>'+WN(n);
+ h+='<h4>Come lo sappiamo</h4>';
  for(const k of DO[n]||''){const a=AT[k];h+=`<div class="att"><b>${a[0]}</b><small>${a[1]}</small><p>${a[3]}</p><small>${a[2]}</small><a href="https://www.familysearch.org/ark:/61903/3:1:${a[4]}">Apri il documento originale</a></div>`}
  if(p.id)h+=`<div class="att"><b>Albero condiviso di FamilySearch</b><small>Codice ${p.id}</small><p>${DO[n]?'Da qui vengono le altre date e i parenti che gli atti qui sopra non riportano.':'Nome, date e parentele sono stati inseriti da altri utenti. L’atto originale non è ancora stato controllato.'}</p><a href="https://www.familysearch.org/it/tree/person/${p.id}">Apri la scheda su FamilySearch</a></div>`;
  if(!p.id&&!DO[n])h+='<p>Raccontato dalla famiglia.</p>';
  if(p.s&&num){const Mt=n>=8&&n<10||n>=16&&n<20||n==4,q=y(p.b),l=Mt?'Matera':'Altamura';h+=`<h4>Cosa cercare ancora</h4><p>${n>23&&n<28?(p.d?`Il suo atto di morte del ${y(p.d)}, per confermare la data.`:'Il suo atto di morte, che ancora manca.'):!q?`Un atto con la sua età, per risalire all’anno di nascita. Il primo posto dove guardare è lo stato civile di ${n==10||n==11?'Montalbano Jonico':l}.`:q>=1809?`Il suo atto di nascita, nei registri dello stato civile di ${l} del ${q}.`:`Il suo atto di battesimo. È ${w?'nata':'nato'} prima del 1809, quando lo stato civile non c’era: bisogna chiedere agli archivi delle parrocchie${p.d&&y(p.d)>1808?`. L’atto di morte del ${y(p.d)} può dare età e genitori`:''}.`}</p>`}
- C.innerHTML=h}
+ C.innerHTML=h;for(const q of[...C.querySelectorAll('h4')]){if(q.textContent=='Cosa faceva')continue;const D=document.createElement('details'),B=document.createElement('div');let x=q.nextElementSibling;while(x&&x.tagName!='H4'){const z=x.nextElementSibling;B.append(x);x=z}D.innerHTML=`<summary>${q.textContent}</summary>`;D.append(B);q.replaceWith(D)}}
 // --- vista persona: genitori sopra, figli sotto ---
 const gr=n=>`--k:var(--c${typeof n=='number'?Q(n):0})`,
-pe=(n,t)=>{const p=get(n);return p.s==3?`<div class="pe no">${t}<small>da trovare</small></div>`:`<button class="pe${p.s==2||p.s==4?' pb':''}" style="${gr(n)}" data-p="${n}">${p.a}<small>${yr(p)}</small></button>`};
+pe=(n,t)=>{const p=get(n);return p.s==3?`<div class="pe no"><em>${t}</em>non lo conosciamo ancora</div>`:`<button class="pe${p.s==2||p.s==4?' pb':''}" style="${gr(n)}" data-p="${n}"><em>${t}</em>${p.a}<small>${yr(p)}</small></button>`},
+lega=n=>n=='a'?'sorella di Francesco':n=='v'?'marito di Alessandra':n<2?'':`${n%2?'mamma':'papà'} di ${P[n>>1].a}`,
+cer='<div class="cerca"><input id="q" type="search" placeholder="Scrivi un nome" aria-label="Scrivi un nome" autocomplete="off"><div id="ris"></div></div>',
+ST={m:['La storia dei Montemurro',[4,8,9,18,17,16]],c:['La storia dei Carissimo',[6,12,13,24,25,50,26,27,53,106,203]]};
+let sto='m',pas=0,K=[];
+function inizio(){
+ $('v').innerHTML=`<div class="casa"><h3 style="margin-top:0">Leggi la storia, una persona alla volta</h3>
+ <button class="gro" data-a="m">I Montemurro di Matera<small>La famiglia di Vincenzo</small></button><button class="gro" data-a="c">I Carissimo di Altamura<small>La famiglia di Anna</small></button>
+ <h3>Oppure scegli una persona</h3><div class="duo">${pe(4,'Nonno')}${pe(5,'Nonna')}${pe(6,'Nonno')}${pe(7,'Nonna')}</div>
+ <h3>Oppure cerca un nome</h3>${cer}
+ <h3>Oppure guarda il disegno</h3><button class="gro alt" data-a="t">Tutto l’albero<small>Si ingrandisce con due dita</small></button></div>`}
+function storia(){const a=ST[sto][1];$('v').innerHTML=`<div class="passo"><b>${ST[sto][0]}</b><br>Persona ${pas+1} di ${a.length}<i style="--w:${(pas+1)/a.length*100}%"></i></div>`}
 function persona(){
- const n=s,p=get(n),pa=par(n),co=coni(n),ki=kid(n);let v=[];if(typeof n=='number')for(let m=n;m;m>>=1)v.unshift(m);else v=[1,n];
- $('v').innerHTML=`<div class="pv"><div class="cerca"><input id="q" type="search" placeholder="Cerca un nome" aria-label="Cerca un nome" autocomplete="off"><div id="ris"></div></div>
- <div class="via" aria-label="Percorso da Francesco">${v.map(m=>`<button style="${gr(m)}" data-p="${m}" ${m==n?'aria-current="true"':''}>${get(m).a.split(' ')[0]}</button>`).join('')}</div>
- ${pa.length?`<p class="lv">Sopra: i genitori</p><div class="duo">${pe(pa[0],'Padre')}${pe(pa[1],'Madre')}</div><div class="fil"></div>`:''}
- <div class="ora"><b>${p.a}</b><span>${yr(p)}</span><span>${kin(n)}</span></div>
- ${co?`<p class="con">${n=='a'||co!='a'&&co%2==0?'con il marito':'con la moglie'} <button class="lk" data-p="${co}">${get(co).a}</button></p>`:''}
- ${ki.length?`<div class="fil"></div><p class="lv">Sotto: ${ki.length>1?'i figli':'il figlio o la figlia'}</p><div class="duo ${ki.length>1?'':'uno'}">${ki.map(k=>pe(k)).join('')}</div>`:''}</div>`;
- const c=$('v').querySelector('[aria-current]');c.parentNode.scrollLeft=c.offsetLeft-120}
-const vai=(n,su)=>{all=false;f=s=n;draw();try{history.pushState(n,'','#'+n)}catch{}if(su!==false)$('sc').scrollIntoView()};
-addEventListener('popstate',()=>{const h=location.hash.slice(1);if(get(h).s!=3){all=false;f=s=isNaN(h)?h:+h;draw()}});
-document.addEventListener('input',e=>{if(e.target.id!='q')return;const t=e.target.value.toLowerCase().trim().split(/\s+/);$('ris').innerHTML=t[0].length<2?'':ids.filter(n=>t.every(w=>get(n).a.toLowerCase().includes(w))).slice(0,30).map(n=>`<button data-p="${n}">${get(n).a} <small>${yr(get(n))}</small></button>`).join('')||'<button disabled>Nessun nome trovato</button>'});
+ const n=s,p=get(n),pa=par(n),co=coni(n),ki=kid(n);
+ $('v').innerHTML=`<div class="pv">${pa.length?`<p class="lv">I suoi genitori. Tocca un nome per conoscerli.</p><div class="duo">${pe(pa[0],'Papà')}${pe(pa[1],'Mamma')}</div><div class="fil"></div>`:''}
+ <div class="ora"><b>${p.a}</b><span>${yr(p)}</span></div>
+ ${co&&get(co).s!=3?`<p class="con">${n=='a'||co!='a'&&co%2==0?'Suo marito:':'Sua moglie:'} <button class="lk" data-p="${co}">${get(co).a}</button></p>`:''}
+ ${ki.length?`<div class="fil"></div><div class="duo ${ki.length>1?'':'uno'}">${ki.map(k=>pe(k,k=='a'||k>1&&k%2?'Figlia':'Figlio')).join('')}</div>`:''}</div>`}
+// navigazione: ogni schermata e' {m:modo,n:persona,t:storia,i:passo}
+const qui=()=>({m:mode,n:s,t:sto,i:pas}),
+metti=(o,su)=>{full(false);mode=o.m;sto=o.t||'m';pas=o.i||0;all=mode=='t'&&o.n==1;f=s=mode=='r'?ST[sto][1][pas]:o.n;for(const c of'ptchfl')$('m'+c).setAttribute('aria-pressed',mode==c);draw();if(su!==false)$('sc').scrollIntoView()},
+vaia=o=>{K.push(qui());metti(o);try{history.pushState(o,'',o.m=='p'?'#'+o.n:location.pathname+location.search)}catch{}},
+vai=n=>vaia({m:'p',n}),
+indietro=()=>{const o=K.pop()||{m:'i',n:1};metti(o);try{history.replaceState(o,'',o.m=='p'?'#'+o.n:location.pathname+location.search)}catch{}};
+addEventListener('popstate',e=>{const h=location.hash.slice(1);if(e.state&&e.state.m){K.pop();metti(e.state)}else if(h&&get(h).s!=3)metti({m:'p',n:isNaN(h)?h:+h});else{K=[];metti({m:'i',n:1})}});
+document.addEventListener('input',e=>{if(e.target.id!='q')return;const t=e.target.value.toLowerCase().trim().split(/\s+/);$('ris').innerHTML=t[0].length<2?'':ids.filter(n=>t.every(w=>get(n).a.toLowerCase().includes(w))).slice(0,30).map(n=>`<button data-p="${n}">${get(n).a}<br><small>${[lega(n),yr(get(n))].filter(Boolean).join(', ')}</small></button>`).join('')||'<button disabled>Nessun nome trovato</button>'});
 const full=v=>{$('st').classList.toggle('full',v);document.body.style.overflow=v?'hidden':'';$('fs').textContent=v?'Chiudi':'Ingrandisci'},
 pick=n=>{all=false;f=s=n;draw()};
 function line(){
@@ -423,11 +444,13 @@ function line(){
  for(;n>=1;n>>=1){const p=P[n],c=n>1?P[n^1]:0,m=M[n>>1];
   h+=`<li style="--k:var(--c${Q(n)})"><button data-go="${n}"><small>${gn[G(n)]}</small><b>${p.a}</b><span>${yr(p)}</span></button>${c&&n>1?`<p>${n%2?'con il marito':'con la moglie'} <button class="lk" data-go="${n^1}">${c.a}</button>${m?', matrimonio '+m.split('/').pop():''}</p>`:''}</li>`}
  const e=$('v');e.innerHTML=`<p class="lt">${G(n0)} generazioni, da <b>${P[n0].a}</b> fino a Francesco.</p><ol class="lin">${h}</ol>`}
-function draw(){const t='tch'.includes(mode);$('st').hidden=!t;$('v').hidden=t;$('jump').hidden=mode=='p';if(t)focusT();else if(mode=='p')persona();else if(mode=='l')line();else{if(typeof s!='number')f=s=1;$('v').innerHTML=fan()}card()}
+function draw(){const t='tch'.includes(mode);$('st').hidden=!t;$('v').hidden=t;const sm='ipr'.includes(mode);$('jump').hidden=$('mode').hidden=sm;$('tt').hidden=mode!='i';$('card').hidden=mode=='i';$('barra').hidden=mode=='i';document.body.classList.toggle('nav',mode!='i');const av=$('barra').querySelector('.av');av.hidden=mode!='r';av.textContent=mode=='r'&&pas==ST[sto][1].length-1?'Fine':'Avanti';if(mode=='i'){inizio();return}if(t)focusT();else if(mode=='p')persona();else if(mode=='r')storia();else if(mode=='l')line();else{if(typeof s!='number')f=s=1;$('v').innerHTML=fan()}card()}
 const go=n=>{if(mode!='f')pick(n);else{f=s=n;draw()}},show=n=>{if(mode!='f')pick(n);else{s=n;if(G(n)-G(f)>3||n>>(G(n)-G(f))!=f)f=Math.max(1,n>>1);draw()}$('sc').scrollIntoView()};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-n],button');if(!t)return;const d=t.dataset;if(d.p){vai(isNaN(d.p)?d.p:+d.p);return}if(mode=='p'&&d.go){vai(+d.go);return}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-n],button');if(!t)return;const d=t.dataset;if(d.p){vai(isNaN(d.p)?d.p:+d.p);return}if('ipr'.includes(mode)&&d.go){vai(+d.go);return}
+ if(d.a){if(d.a=='b')indietro();else if(d.a=='i')vaia({m:'i',n:1});else if(d.a=='t')vaia({m:'t',n:1});else if(d.a=='a'){if(pas<ST[sto][1].length-1)vaia({m:'r',n:1,t:sto,i:pas+1});else vaia({m:'i',n:1})}else vaia({m:'r',n:1,t:d.a,i:0});return}
+ if(t.id=='tx'){const g=document.body.classList.toggle('big');t.textContent=g?'Testo normale':'Testo più grande';t.setAttribute('aria-pressed',g);try{localStorage.setItem('big',g?1:'')}catch{}return}
  if(d.n){s=+d.n;draw();document.querySelector(`#v [data-n="${s}"]`)?.focus({preventScroll:true})}else if(d.go){if(t.closest('.lin')&&+d.go!=s)pick(+d.go);else show(+d.go)}
- else if(t.id=='up')go(s);else if(t.id=='ta'){all=true;f=s=1;draw()}else if(t.id=='zi'||t.id=='zo'){const c={...cam};zoom(t.id=='zi'?1.5:1/1.5,svg.clientWidth/2,svg.clientHeight/2);keep();const e=cam;cam=c;fly(null,e)}else if(t.id=='fs')full(!$('st').classList.contains('full'));else if(t.id=='sch'){full(false);$('mp').click();$('sc').scrollIntoView()}else if(t.id=='dn')go(f>>1);
+ else if(t.id=='up')go(s);else if(t.id=='ta'){all=true;f=s=1;draw()}else if(t.id=='zi'||t.id=='zo'){const c={...cam};zoom(t.id=='zi'?1.5:1/1.5,svg.clientWidth/2,svg.clientHeight/2);keep();const e=cam;cam=c;fly(null,e)}else if(t.id=='fs')full(!$('st').classList.contains('full'));else if(t.id=='sch'){vai(s)}else if(t.id=='dn')go(f>>1);
  else if(/^m[ptchfl]$/.test(t.id)){mode=t.id[1];if(mode=='f'&&typeof s!='number')f=s=1;for(const c of'ptchfl')$('m'+c).setAttribute('aria-pressed',mode==c);draw()}
  else if(t.id[0]=='g')go(+t.id.slice(1))});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')full(false);const q=e.target.dataset?.t;if(q&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(isNaN(q)?q:+q);return}if((e.key=='Enter'||e.key==' ')&&e.target.matches('path[data-n],circle[data-n]')){e.preventDefault();s=+e.target.dataset.n;draw();document.querySelector(`#v [data-n="${s}"]`).focus()}});
@@ -439,5 +462,7 @@ $('ln').innerHTML=`<div class="ev">${[[1799,'Rivolta di Altamura'],[1861,'Unità
 const ch=(i,a,c)=>$(i).innerHTML=a.map(n=>`<li style="background:var(--c${c})"><b>${P[n].a}</b>${yr(P[n])}</li>`).join('');
 ch('c0',[16,4,1],0);ch('c1',[386,96,24,6],2);ch('c2',[202,50,12],1);
 $('al').innerHTML=Array.from({length:mx},(_,i)=>`<details${i<4?' open':''}><summary>${gn[i+1]}</summary><div class="gr">${L.filter(p=>G(p.n)==i+1).map(p=>`<button class="lk" data-go="${p.n}">${p.a}</button>`).join('')}</div></details>`).join('');
-const ro=new ResizeObserver(()=>{const w=$('v').clientWidth;if(w&&w!=w0){w0=w;if(mode=='f')draw()}});ro.observe($('v'));{const h=location.hash.slice(1);if(h&&get(h).s!=3)f=s=isNaN(h)?h:+h}draw();
+const ro=new ResizeObserver(()=>{const w=$('v').clientWidth;if(w&&w!=w0){w0=w;if(mode=='f')draw()}});ro.observe($('v'));{const h=location.hash.slice(1);if(h&&get(h).s!=3){f=s=isNaN(h)?h:+h;mode='p'}}draw();
+for(const q of document.querySelectorAll('section.band:not(#sc)>.in')){const D=document.createElement('details'),S=document.createElement('summary'),B=document.createElement('div');D.className='blk';S.append(q.querySelector('h2'));B.append(...q.childNodes);D.append(S,B);q.append(D)}
+try{if(localStorage.getItem('big'))$('tx').click()}catch{}
 }</script></body></html>
