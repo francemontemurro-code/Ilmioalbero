@@ -22,7 +22,7 @@ header svg{display:block;width:100%;height:clamp(190px,30vw,330px);margin-top:4p
 .a{fill:light-dark(#f8ebc6,#54706f)}.b{fill:light-dark(#eed596,#3f5b5d)}.c{fill:light-dark(#dcbb73,#304b4f)}.w{fill:light-dark(#2a5561,#ffd98a)}.r{fill:light-dark(#c9341f,#a8493b)}.f{fill:light-dark(#cfe4dc,#1b4f5a)}
 </style>
 <div class="demo"><div class="in">Il ramo di Altamura, dal bisnonno Raffaele in su, è probabile: va ancora confermato sugli atti.</div></div>
-<header><div class="in"><h1>Albero dei Montemurro</h1><p>Undici generazioni, da oggi fino ai primi anni del Settecento. Tocca un nome e comincia a risalire.</p></div>
+<header><div class="in"><h1>Albero dei Montemurro</h1><p>Undici generazioni, da oggi fino ai primi anni del Settecento. Tocca un nome e l’albero si riapre da lì.</p></div>
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrazione delle case in pietra di Matera con il campanile">
 <defs>
 <g id="h"><path class="a" d="M0 0h70v90H0z"/><path class="c" d="M70 0l22 10v80H70z"/><path class="b" d="M-4-5h78v8H-4z"/><path class="w" d="M12 20h12v17H12zM44 20h12v17H44zM28 90V62a9 9 0 0 1 18 0v28z"/></g>
@@ -53,10 +53,23 @@ header svg{display:block;width:100%;height:clamp(190px,30vw,330px);margin-top:4p
 #card{margin-top:20px;background:var(--card);border-radius:6px;padding:20px;display:grid;gap:10px}
 #card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}dt{color:var(--soft)}dd{margin:0}.warn{color:var(--red);font-weight:600}
 .lk{border:0;background:none;padding:4px 0;min-height:32px;color:var(--red);text-decoration:underline;text-align:start;display:block}
+
+#st{position:relative;background:var(--card);border-radius:8px;overflow:hidden;height:min(66svh,720px);margin-top:8px}
+#st svg{display:block;width:100%;height:100%;max-width:none!important;margin:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#st.full{position:fixed;inset:0;height:100dvh;z-index:50;border-radius:0;margin:0}
+.ct{position:absolute;top:10px;right:10px;display:flex;gap:6px}.ct button{white-space:nowrap;border:0;background:var(--ink);color:var(--bg);min-width:44px;height:44px;padding:0 13px;border-radius:4px;font-weight:600}
+#st.full .ct{top:calc(10px + env(safe-area-inset-top))}
+#inf{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;line-height:1.2}
+#st:not(.full) #inf{padding-bottom:9px}#inf small{display:block}#inf button{border:0;background:var(--bg);color:var(--ink);min-height:44px;padding:0 14px;border-radius:4px;font-weight:600;flex:none}
+.nd{cursor:pointer;outline-offset:3px}.nd rect{stroke:var(--ink);stroke-width:2}.nd.pb rect{stroke-dasharray:6 5}.nd text{text-anchor:middle;fill:var(--ink)}
+.nd .b{display:none;font-weight:700}.far .nd .b,.nd.mini .b{display:block}.far .nd .n,.nd.mini .n{display:none}
+.nd.mini{opacity:.55}.nd.sel rect{fill:var(--red);stroke:var(--red)}.nd.sel text{fill:var(--bg)}
+.lkn{fill:none;stroke:var(--soft);stroke-width:2.5}.lkn.hot{stroke:var(--red);stroke-width:5}.far .lkn{stroke-width:5}.far .lkn.hot{stroke-width:12}
 </style>
 <section id="sc" class="band"><div class="in"><h2>Esplora la famiglia</h2>
-<div class="top" id="mode"><button id="mf" aria-pressed="true">Ventaglio</button><button id="mt" aria-pressed="false">Albero</button></div>
-<div id="v"></div>
+<div class="top" id="mode"><button id="mt" aria-pressed="true">Tutto l’albero</button><button id="mf" aria-pressed="false">Ventaglio</button></div>
+<div id="st"><div class="ct"><button id="ta" hidden>Vedi tutto</button><button id="zo" aria-label="Allontana">−</button><button id="zi" aria-label="Avvicina">+</button><button id="fs">Ingrandisci</button></div><div id="inf" aria-live="polite"></div></div>
+<div id="v" hidden></div>
 <div class="top" id="jump"><button id="g1">Francesco</button><button id="g4">Ramo Montemurro</button><button id="g5">Ramo Danuzzi</button><button id="g6">Ramo Carissimo</button><button id="g7">Ramo Silecchia</button><button id="g1656">Vai al 1700</button></div>
 <div id="card" aria-live="polite"></div></div></section>
 
@@ -162,10 +175,10 @@ const A='Altamura',R=`
 1660|Vito Sallicano|||P4Q3-V6P|2
 1661|Lucrezia Lomurno|||P4QQ-MKL|2`,
 P={};R.trim().split('\n').forEach(l=>{const[n,a,b,d,id,s,o,m,t]=l.split('|');P[n]={n:+n,a,b,d,id,s:+s,o,m,t}});
-const $=i=>document.getElementById(i),no={a:'Da trovare',s:3,t:'Questo spazio si riempie quando troviamo l’atto giusto.'},get=n=>P[n]||no,y=d=>d?+d.split('/').pop():0,
+const $=i=>document.getElementById(i),no={a:'Da trovare',s:3,t:'Questo spazio si riempie quando troviamo l’atto giusto.'},y=d=>d?+d.split('/').pop():0,
 yr=p=>p.b&&p.d?y(p.b)+'–'+y(p.d):p.b?'nato/a nel '.replace('o/a',p.n%2&&p.n>1?'a':'o')+y(p.b):p.d?(p.n%2?'morta':'morto')+' nel '+y(p.d):p.s==0?'date riservate':p.s==3?'?':'date da trovare',
 Q=n=>{while(n>7)n>>=1;return n>3?n-4:n==3?2:0},G=n=>Math.floor(Math.log2(n))+1,gn=['','Francesco','Genitori','Nonni','Bisnonni','Trisnonni','6ª generazione','7ª generazione','8ª generazione','9ª generazione','10ª generazione','11ª generazione'];
-let f=1,s=1,mode='f',w0=0;
+let f=1,s=1,mode='t',w0=0;
 function fan(){
  const w=Math.min(860,$('v').clientWidth),K=w<560?4:6,T=w/2-2,S=Math.PI*(w<560?1.34:1.2),cx=w/2,cy=T+2,r=w<560?[40,82,126,T]:[46,104,162,226,306,T],
  pt=(q,a)=>[(cx+q*Math.sin(a)).toFixed(1),(cy-q*Math.cos(a)).toFixed(1)].join(' ');
@@ -180,24 +193,88 @@ function fan(){
  }
  const p=get(f),H=Math.max(cy+r[0]+4,cy-T*Math.cos(S/2)+4),x=p.a.split(' ');
  return `<svg viewBox="0 0 ${w} ${H.toFixed(0)}" role="group" aria-label="Ventaglio degli antenati di ${p.a}"><defs>${d}</defs>${o}<circle class="s" cx="${cx}" cy="${cy}" r="${r[0]-2}" data-n="${f}" tabindex="0" role="button" aria-label="${p.a}" style="cursor:pointer" fill="${s==f?'var(--red)':'var(--ink)'}"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="${Math.min(16,110/x[0].length).toFixed(1)}" style="fill:var(--bg)">${x[0]}</text></svg>`}
-const bt=(n,c)=>{const p=get(n);return `<button class="p ${c} ${['','','x','q','x'][p.s]}" data-n="${n}" aria-pressed="${n==s}">${p.a}<small>${yr(p)}</small></button>`},
-tree=()=>`<div class="row">${[0,1,2,3].map(i=>bt(f*4+i,'')).join('')}<div class="j"></div><div class="j"></div>${bt(f*2,'s2')}${bt(f*2+1,'s2')}<div class="j l"></div>${bt(f,'s4')}</div>`,
-lk=n=>P[n]?`<button class="lk" data-go="${n}">${P[n].a}</button>`:'';
+const lk=n=>P[n]?`<button class="lk" data-go="${n}">${P[n].a}</button>`:'';
 function card(){
+ if(E[s]){$('card').innerHTML=s=='a'?`<h3>Alessandra Montemurro</h3><dl><dt>Padre</dt><dd>${lk(2)}</dd><dt>Madre</dt><dd>${lk(3)}</dd><dt>Fratello</dt><dd>${lk(1)}</dd><dt>Marito</dt><dd>Vincenzo Di Liddo</dd></dl>`:'<h3>Vincenzo Di Liddo</h3><dl><dt>Moglie</dt><dd>Alessandra Montemurro</dd></dl>';return}
  const p=get(s),c=s>1?get(s>>1):0,sp=s>1?get(s^1):0,ma=s>1?M[s>>1]:0,ag=p.b&&p.d?y(p.d)-y(p.b):0,rows=[['Generazione',gn[G(s)]],['Nascita',p.b||(p.s==0?'riservata':'')],['Morte',p.d],['Durata',ag?`circa ${ag} anni`:''],['Matrimonio',ma?ma+(p.b?`, a circa ${y(ma)-y(p.b)} anni`:''):''],['Luogo',p.o],['Mestiere',p.m],
  ['Coniuge',sp&&sp.s!=3&&p.s!=3?lk(s^1):''],['Padre',lk(s*2)],['Madre',lk(s*2+1)],[s==1?'Sorella':'Figlio o figlia',s==1?'Alessandra Montemurro, sposata con Vincenzo Di Liddo':p.s!=3?lk(s>>1):''],
  ['Fonte',p.s==3?'':p.id?`<a href="https://www.familysearch.org/it/tree/person/${p.id}">FamilySearch ${p.id}</a>`:'Dato di famiglia']];
  $('card').innerHTML=`<h3>${p.a}</h3>${p.s==2?'<p class="warn">Parentela probabile, da confermare</p>':p.s==4?'<p class="warn">Collegamento dubbio, da verificare</p>':''}<dl>${rows.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${p.t?`<p>${p.t}</p>`:''}<div class="top" style="margin:0">${s!=f&&p.s!=3?'<button id="up">Riparti da questa persona</button>':''}${f>1?'<button id="dn">Scendi di una generazione</button>':''}</div>`}
 // matrimonio dei genitori di n
 const M={12:'21/12/1878',25:'10/10/1858',48:'20/4/1811',50:'10/10/1818',51:'19/8/1838',103:'10/4/1819',207:'22/5/1791'};
-function draw(){$('v').innerHTML=mode=='f'?fan():tree();card()}
-const go=n=>{f=s=n;draw()},show=n=>{s=n;if(G(n)-G(f)>(mode=='f'?3:2)||n>>(G(n)-G(f))!=f)f=Math.max(1,n>>1);draw();$('sc').scrollIntoView()};
+// --- albero completo: si riorganizza attorno alla persona scelta ---
+const E={a:{a:'Alessandra Montemurro',b:'',d:'',s:0},v:{a:'Vincenzo Di Liddo',b:'',d:'',s:0}},get=n=>E[n]||P[n]||no,
+BW=150,BH=62,ids=[...Object.keys(P).map(Number),'a','v'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let all=true,cam={x:0,y:0,k:1},pos={},nodes={},links=[],svg,wrld,raf=0,moved=false;
+const num=n=>typeof n=='number'?n:1,
+inB=(n,r)=>{while(n>r)n>>=1;return n==r},
+rel=n=>all||typeof n!='number'||inB(n,num(s))&&G(n)-G(num(s))<3||inB(num(s),n)||n==(num(s)^1)&&num(s)>1;
+function layout(){
+ const o={},z=n=>rel(n)?1:.42,cw=all?166:192;
+ const hh=n=>{const c=[2*n,2*n+1].filter(m=>P[m]);return Math.max((BH+14)*z(n),c.reduce((t,m)=>t+hh(m),0))};
+ const put=(n,y0)=>{const H=hh(n),c=[2*n,2*n+1].filter(m=>P[m]),t=c.reduce((q,m)=>q+hh(m),0);let y=y0+(H-t)/2;
+  for(const m of c){put(m,y);y+=hh(m)}
+  o[n]={x:(G(n)-1)*cw,y:c.length?c.reduce((q,m)=>q+o[m].y,0)/c.length:y0+H/2,z:z(n)}};
+ put(1,0);o.a={x:0,y:o[1].y+BH+20,z:1};o.v={x:0,y:o[1].y+2*(BH+20),z:1};return o}
+function box(o,l){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const n of l){const p=o[n];a=Math.min(a,p.x-BW/2*p.z);c=Math.max(c,p.x+BW/2*p.z);b=Math.min(b,p.y-BH/2*p.z);d=Math.max(d,p.y+BH/2*p.z)}return[a,b,c,d]}
+function aim(o){
+ const W=svg.clientWidth,H=svg.clientHeight,top=62,bot=$('inf').offsetHeight+8,n=s,i=typeof n=='number';
+ let l=ids;if(!all){l=i?[n,2*n,2*n+1]:['a','v',1];if(W>700&&i)l.push(n>>1,4*n,4*n+1,4*n+2,4*n+3);l=l.filter(m=>o[m]);if(i&&l.length==1)l.push(n>>1||2)}
+ const[a,b,c,d]=box(o,l),pd=all?8:22,k=Math.min((W-2*pd)/(c-a),(H-top-bot)/(d-b),1.25),q=all?k:Math.max(k,.62);
+ return{k:q,x:W/2-q*(a+c)/2,y:top+(H-top-bot)/2-q*(q>k&&i?o[n].y:(b+d)/2)}}
+function paint(){
+ wrld.setAttribute('transform',`translate(${cam.x} ${cam.y})scale(${cam.k})`);svg.classList.toggle('far',cam.k<.5)}
+function place(){
+ for(const n of ids){const p=pos[n];nodes[n].setAttribute('transform',`translate(${p.x} ${p.y})scale(${p.z})`)}
+ for(const[e,c,p]of links){const a=pos[c],b=pos[p];
+  if(p=='v'){e.setAttribute('d',`M${a.x} ${a.y+BH/2}V${b.y-BH/2}`);continue}
+  const x=a.x+BW/2*a.z,q=b.x-BW/2*b.z,m=(x+q)/2;e.setAttribute('d',`M${x} ${a.y}C${m} ${a.y} ${m} ${b.y} ${q} ${b.y}`)}}
+function fly(o,c){
+ cancelAnimationFrame(raf);const p0=pos,c0={...cam},t0=performance.now(),D=calm||!Object.keys(p0).length?0:520,mx=(a,b,t)=>a+(b-a)*t;
+ const f=now=>{let t=D?Math.min(1,(now-t0)/D):1;t=t<0?0:1-(1-t)**3;
+  if(o){pos={};for(const n of ids){const a=p0[n]||o[n],b=o[n];pos[n]={x:mx(a.x,b.x,t),y:mx(a.y,b.y,t),z:mx(a.z,b.z,t)}}place()}
+  cam={x:mx(c0.x,c.x,t),y:mx(c0.y,c.y,t),k:mx(c0.k,c.k,t)};paint();if(t<1)raf=requestAnimationFrame(f)};f(performance.now())}
+function focusT(){
+ if(!svg)build();
+ for(const n of ids){const c=nodes[n].classList;c.toggle('sel',!all&&n==s);c.toggle('mini',!rel(n));nodes[n].setAttribute('aria-pressed',!all&&n==s)}
+ for(const[e,c,p]of links)e.classList.toggle('hot',!all&&typeof s=='number'&&typeof c=='number'&&inB(s,p));
+ const q=get(s);$('inf').innerHTML=all?'<span>Tocca un nome: l’albero si riapre attorno a lui. Trascina per spostarti, allarga con due dita.</span>':`<span><b>${q.a}</b><small>${yr(q)}</small></span><button id="sch">Scheda</button>`;
+ $('ta').hidden=all;const o=layout();fly(o,aim(o))}
+function build(){
+ const N='http://www.w3.org/2000/svg',mk=(t,a,p)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+ $('st').insertAdjacentHTML('afterbegin','<svg role="group" aria-label="Albero completo della famiglia"></svg>');svg=$('st').firstChild;wrld=mk('g',{},svg);
+ const lg=mk('g',{},wrld);for(const n of ids)if(typeof n=='number')for(const m of[2*n,2*n+1])if(P[m])links.push([mk('path',{class:'lkn'},lg),n,m]);
+ links.push([mk('path',{class:'lkn'},lg),'a',2],[mk('path',{class:'lkn'},lg),'a',3],[mk('path',{class:'lkn','stroke-dasharray':'5 5'},lg),'a','v']);
+ for(const n of ids){const p=get(n),w=p.a.split(' '),su=w.length>2&&/^(Di|Lo)$/.test(w[w.length-2])?w.splice(-2).join(' '):w.pop(),fi=w.join(' '),
+  g=mk('g',{class:'nd'+(p.s==2||p.s==4?' pb':''),'data-t':n,tabindex:0,role:'button','aria-label':p.a+', '+yr(p)},wrld);
+  mk('rect',{x:-BW/2,y:-BH/2,width:BW,height:BH,rx:7,fill:`var(--c${typeof n=='number'?Q(n):0})`},g);
+  const y1=p.b||p.d?yr(p):'',tx=(c,y,z,t)=>{mk('text',{class:c,y,'font-size':z},g).textContent=t};
+  tx('n',y1?-12:-4,Math.min(15,250/fi.length),fi);tx('n',y1?6:16,18,su);if(y1)tx('n',23,13,y1);tx('b',12,Math.min(38,280/su.length),su);
+  nodes[n]=g}
+ const pt=new Map;let dn=null,sx,sy;
+ const at=e=>{const r=svg.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ svg.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);if(!pt.size){dn=e.target.closest('[data-t]');[sx,sy]=at(e);moved=false}else moved=true;pt.set(e.pointerId,at(e));svg.setPointerCapture(e.pointerId)});
+ svg.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const o=[...pt.values()],q=at(e);
+  if(pt.size==1){if(!moved&&Math.hypot(q[0]-sx,q[1]-sy)<8)return;moved=true;cam.x+=q[0]-o[0][0];cam.y+=q[1]-o[0][1]}
+  pt.set(e.pointerId,q);
+  if(pt.size==2){const b=[...pt.values()],ds=l=>Math.hypot(l[0][0]-l[1][0],l[0][1]-l[1][1]),m=l=>[(l[0][0]+l[1][0])/2,(l[0][1]+l[1][1])/2],A=m(o),B=m(b);cam.x+=B[0]-A[0];cam.y+=B[1]-A[1];zoom(ds(b)/(ds(o)||1),B[0],B[1])}
+  keep();paint()});
+ const up=e=>{pt.delete(e.pointerId);if(!pt.size&&!moved&&dn&&e.type=='pointerup')pick(isNaN(dn.dataset.t)?dn.dataset.t:+dn.dataset.t);else if(raf)place()};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!$('st').classList.contains('full'))return;e.preventDefault();zoom(Math.exp(-e.deltaY/300),...at(e));keep();paint()},{passive:false});
+ new ResizeObserver(()=>{if(svg.clientWidth&&Object.keys(pos).length)fly(null,aim(pos))}).observe($('st'))}
+function zoom(r,x,y){const k=Math.max(.1,Math.min(2.5,cam.k*r));r=k/cam.k;cam={k,x:x-(x-cam.x)*r,y:y-(y-cam.y)*r}}
+function keep(){const[a,b,c,d]=box(pos,ids),W=svg.clientWidth,H=svg.clientHeight,k=cam.k;cam.x=Math.min(W*.6-a*k,Math.max(W*.4-c*k,cam.x));cam.y=Math.min(H*.6-b*k,Math.max(H*.4-d*k,cam.y))}
+const full=v=>{$('st').classList.toggle('full',v);document.body.style.overflow=v?'hidden':'';$('fs').textContent=v?'Chiudi':'Ingrandisci'},
+pick=n=>{all=false;f=s=n;draw()};
+function draw(){const t=mode=='t';$('st').hidden=!t;$('v').hidden=t;if(t)focusT();else{if(typeof s!='number')f=s=1;$('v').innerHTML=fan()}card()}
+const go=n=>{if(mode=='t')pick(n);else{f=s=n;draw()}},show=n=>{if(mode=='t')pick(n);else{s=n;if(G(n)-G(f)>3||n>>(G(n)-G(f))!=f)f=Math.max(1,n>>1);draw()}$('sc').scrollIntoView()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-n],button');if(!t)return;const d=t.dataset;
  if(d.n){s=+d.n;draw();document.querySelector(`#v [data-n="${s}"]`)?.focus({preventScroll:true})}else if(d.go)show(+d.go);
- else if(t.id=='up')go(s);else if(t.id=='dn')go(f>>1);
- else if(t.id=='mf'||t.id=='mt'){mode=t.id[1];$('mf').setAttribute('aria-pressed',mode=='f');$('mt').setAttribute('aria-pressed',mode=='t');draw()}
+ else if(t.id=='up')go(s);else if(t.id=='ta'){all=true;f=s=1;draw()}else if(t.id=='zi'||t.id=='zo'){const c={...cam};zoom(t.id=='zi'?1.5:1/1.5,svg.clientWidth/2,svg.clientHeight/2);keep();const e=cam;cam=c;fly(null,e)}else if(t.id=='fs')full(!$('st').classList.contains('full'));else if(t.id=='sch'){full(false);$('card').scrollIntoView({block:'center'})}else if(t.id=='dn')go(f>>1);
+ else if(t.id=='mf'||t.id=='mt'){mode=t.id[1];if(mode=='f'&&typeof s!='number')f=s=1;$('mf').setAttribute('aria-pressed',mode=='f');$('mt').setAttribute('aria-pressed',mode=='t');draw()}
  else if(t.id[0]=='g')go(+t.id.slice(1))});
-document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('path[data-n],circle[data-n]')){e.preventDefault();s=+e.target.dataset.n;draw();document.querySelector(`#v [data-n="${s}"]`).focus()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')full(false);const q=e.target.dataset?.t;if(q&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(isNaN(q)?q:+q);return}if((e.key=='Enter'||e.key==' ')&&e.target.matches('path[data-n],circle[data-n]')){e.preventDefault();s=+e.target.dataset.n;draw();document.querySelector(`#v [data-n="${s}"]`).focus()}});
 const L=Object.values(P),old=L.filter(p=>p.b&&p.d).sort((a,b)=>y(b.d)-y(b.b)-y(a.d)+y(a.b))[0],mx=Math.max(...L.map(p=>G(p.n)));
 $('nums').innerHTML=[[L.length-1,'antenati con un nome'],[mx,'generazioni, Francesco compreso'],[new Set(L.map(p=>p.a.split(' ').pop().replace('j','i'))).size,'cognomi diversi'],[y(old.d)-y(old.b),`anni, la vita più lunga: ${old.a}`]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
 $('comp').innerHTML=Array.from({length:mx-1},(_,i)=>{const g=i+2,t=1<<g-1,c=L.filter(p=>G(p.n)==g).length;return `<div class="bar"><span>${gn[g]}</span><div><i style="width:${c/t*100}%"></i></div><span>${c} su ${t}</span></div>`}).join('');
@@ -206,5 +283,5 @@ $('ln').innerHTML=`<div class="ev">${[[1799,'Rivolta di Altamura'],[1861,'Unità
 const ch=(i,a,c)=>$(i).innerHTML=a.map(n=>`<li style="background:var(--c${c})"><b>${P[n].a}</b>${yr(P[n])}</li>`).join('');
 ch('c1',[386,96,24,6],2);ch('c2',[202,50,12],1);
 $('al').innerHTML=Array.from({length:mx},(_,i)=>`<details${i<4?' open':''}><summary>${gn[i+1]}</summary><div class="gr">${L.filter(p=>G(p.n)==i+1).map(p=>`<button class="lk" data-go="${p.n}">${p.a}</button>`).join('')}</div></details>`).join('');
-const ro=new ResizeObserver(()=>{const w=$('v').clientWidth;if(w!=w0){w0=w;draw()}});ro.observe($('v'));draw();
+const ro=new ResizeObserver(()=>{const w=$('v').clientWidth;if(w&&w!=w0){w0=w;draw()}});ro.observe($('v'));draw();
 }</script></body></html>
